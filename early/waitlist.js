@@ -31,6 +31,7 @@
         return
       }
       form.reset()
+      updateCount()
       form.hidden = true
       document.querySelector('.success').hidden = false
       status.textContent = 'Signup confirmed.'
@@ -43,52 +44,79 @@
       button.textContent = 'Join the waitlist'
     }
   })
-  const samples = [
-    ['Make jumps forgiving at ledge edges without changing jump height or gravity.',
-     'Start with 90 ms of coyote time after leaving a ledge and a 110 ms jump buffer before landing. Expose both values for tuning. Consume a press once and clear the grace window on a successful jump.',
-     ['Use the existing controller’s grounded check. Capture jump presses in Update or the input action callback, then consume them in the motor’s movement tick.',
-      'Capture the jump action once. Update the grace timer in _physics_process using floor state from move_and_slide().',
-      'Use the existing Character Movement Component. Start the grace window on a walking-to-falling transition and exclude intentional jumps.',
-      'Queue the initial keydown or touch press. Ignore key repeats and use simulation time for both windows.',
-      'Read the existing movement code first. Record press time separately from the grounded state and use elapsed time instead of a frame count.'],
-     'Test a press 60 ms after stepping off, 80 ms before landing, and 180 ms after leaving. The first two should jump once. The last should fail. Holding jump must never auto-repeat.'],
-    ['Add one shortcut to the existing race course. A clean run should save a second, while a missed landing should cost at least two.',
-     'Branch before a familiar corner. Mark the takeoff with worn tire tracks and keep the normal turn visible. Rejoin before the same mandatory checkpoint. Keep the car’s handling unchanged.',
-     ['Use trigger colliders to record split times. Reuse the current Rigidbody and respawn path.',
-      'Place Area3D gates at the split and merge. Use body_entered signals to record the player’s times.',
-      'Use two Trigger Boxes and the existing vehicle pawn. Record overlap times in the race manager.',
-      'Check swept intersections against each gate during the simulation tick so fast cars cannot skip a gate.',
-      'Use two invisible gates and the existing race timer. Keep checkpoint ordering intact.'],
-     'Time five runs each way. Miss the shortcut deliberately, respawn and reverse across the gates. Verify lap count, checkpoint order and the time penalty.'],
-    ['Prototype a survival game on a floodplain. You have three air tanks and one minute until the last ferry departs.',
-     'An air tank can keep you submerged for ten seconds or float one crate to the surface. The nearest crate contains a map. The farthest holds the engine part the ferry needs. Surface with the part in time to win.',
-     ['Block out one scene in Unity. Give one component ownership of tank spending and the departure timer. Use trigger volumes for crate pickups.',
-      'Use a single Godot scene with Area3D interactions and a Timer. Signal the HUD after the game state changes.',
-      'Use a single level with interactable crate actors. Keep tank count and the timer in one authoritative Blueprint.',
-      'Use one canvas, a fixed simulation step, and a single state object for oxygen, cargo and the ferry clock.',
-      'Use placeholder shapes, a single scene and one owner for tank state.'],
-     'Show tank count and time remaining. Test spending the last tank on a crate, returning empty-handed and restarting after timeout. Each retry must restore the three tanks and all crates.']
-  ]
-  let chosen = 0, text = '', timer
-  const copy = $('copyExample'), label = copy.querySelector('span')
-  function draw(){
-    const engine = $('engine'), [goal,change,detail,test] = samples[chosen]
-    const parts = [engine.value+' · '+goal,change+' '+detail[engine.selectedIndex],'Playtest — '+test]
-    text = parts.join('\n\n')
-    $('preview').replaceChildren(...parts.map(s=>{const p=document.createElement('p');p.textContent=s;return p}))
-    label.textContent='Copy prompt'
+
+  let latest=0
+  async function updateCount(){
+    const seq=++latest
+    try{
+      const res=await fetch(form.action,{method:'GET',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
+      if(!res.ok)return
+      const {count}=await res.json()
+      if(seq===latest&&Number.isSafeInteger(count)&&count>=0)$('countText').textContent=count.toLocaleString('en-US')+' on the waitlist'
+    }catch{ /* Leave the link available during a service interruption. */ }
   }
-  $('scenarios').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-    chosen=Number(b.dataset.choice)
-    for(const other of b.parentElement.children)other.setAttribute('aria-pressed',String(other===b))
-    draw()
-  }))
-  $('engine').addEventListener('change',draw)
+  updateCount()
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateCount()})
+  setInterval(()=>{if(!document.hidden)updateCount()},60000)
+  const demos=[
+    ['The fox falls when jump is pressed 60 ms after the edge.','The fox can jump for 90 ms after leaving the ledge.',
+     'Give the player a 90 ms grace window after walking off a ledge. Keep jump height, gravity and existing controls unchanged.',
+     'Start the timer only on a grounded-to-air transition caused by walking off a surface. Spend it once on a fresh press. Clear it on jump, landing, respawn and loss of control. A held button must never trigger a second jump.',
+     ['Capture the jump edge in the active Unity input path. Store the timestamp on the movement component. Validate it in the same motor tick that applies the current jump impulse.',
+      'On the existing CharacterBody, compare floor contact before and after move_and_slide(). Track the remaining time in _physics_process(delta) and consume the mapped jump action once.',
+      'Track the walk-to-fall transition in the Character movement mode callback. Extend the existing jump eligibility check only while the grace window is open. Preserve jump count and the normal jump velocity.',
+      'Queue a non-repeating keydown or pointer press using the same clock as the movement simulation. Compare elapsed seconds in the fixed step.'],
+     'Try inputs 60 ms and 120 ms past the same edge at 30 and 120 fps. Only the first should jump. Retry while holding jump.'],
+    ['Every press takes the fox to full height, even a tap.','The same tap now gives the fox a shorter jump.',
+     'Add a short hop when jump is released early. Preserve the current full jump, ground speed and horizontal control.',
+     'On release during ascent, clamp the remaining upward velocity once. Begin tuning at 50% of launch speed. Ignore releases after the apex. Keep gravity unchanged and clear pending releases on restart.',
+     ['Read the release through the existing input package, then apply the change to the motor’s vertical component in its simulation tick.',
+      'Use Input.is_action_just_released with the existing jump mapping in _physics_process. In a 2D project remember that upward velocity.y is negative.',
+      'Use the current jump input release event. Check CharacterMovement velocity along the up axis before adjusting only its upward component.',
+      'Record the keyup or pointerup event. Consume it once during the fixed simulation step and clear stale input on blur.'],
+     'Compare a tap, a full hold and a release after the apex. The tap should land first. The last two should match the previous jump.'],
+    ['The landing has no visual cue.','A short burst of dust marks the exact frame of contact.',
+     'Add a small burst of dust to a hard landing. Keep movement and collision unchanged.',
+     'Capture downward speed immediately before contact. Emit only on the airborne-to-grounded transition above a tunable impact threshold. Start with 12 particles spreading sideways from the feet and fading within 340 ms. Match the floor normal and skip dust on water.',
+     ['Use a pooled ParticleSystem with looping off. Trigger one burst at the contact point from the existing controller.',
+      'Use one-shot GPUParticles2D or GPUParticles3D to match the scene. Restart it on the landing signal and use world coordinates so the dust stays put.',
+      'On the Character Landed event use the impact point and normal from the hit result. Spawn one pooled Niagara burst.',
+      'Keep a fixed particle pool. Advance ages in elapsed seconds, draw behind the character and recycle expired particles.'],
+     'Drop from a ledge, stand still, walk downhill and land twice rapidly. Count one burst for each hard landing. Walk away and confirm the dust stays at the impact point.']
+  ]
+  const mechanic=$('mechanic'),dialog=$('briefDialog'),engine=$('engine'),copy=$('copyExample'),label=copy.querySelector('span')
+  let after=true,text='',timer
+  function render(){
+   const i=mechanic.selectedIndex,parts=demos[i]
+   $('briefTitle').textContent=mechanic.value
+   const paragraphs=[engine.value+' · '+parts[2],parts[3],parts[4][engine.selectedIndex],'Playtest — '+parts[5]]
+   text=paragraphs.join('\n\n')
+   $('preview').replaceChildren(...paragraphs.map(s=>{const p=document.createElement('p');p.textContent=s;return p}))
+   $('outcome').textContent=parts[after?1:0]
+   $('after').setAttribute('aria-pressed',String(after));$('before').setAttribute('aria-pressed',String(!after))
+   label.textContent='Copy prompt'
+  }
+  function play(){
+   const rect=$('summit').getBoundingClientRect()
+   if(rect.bottom>innerHeight+105||rect.bottom<rect.height*.58)$('demo').scrollIntoView({block:'end',behavior:'instant'})
+   window.uselyLeap?.(mechanic.selectedIndex,after)
+  }
+  mechanic.onchange=()=>{render();play()}
+  $('after').onclick=()=>{after=true;render();play()}
+  $('before').onclick=()=>{after=false;render();play()}
+  $('jump').onclick=play
+  document.querySelector('.demoLink').addEventListener('click',play)
+  document.addEventListener('keydown',event=>{
+   if(event.code==='Space'&&!event.repeat&&!document.querySelector('dialog[open]')&&event.target===document.body&&$('summit').getBoundingClientRect().bottom>0){event.preventDefault();play()}
+  })
+  $('openBrief').onclick=()=>{render();dialog.showModal()}
+  engine.onchange=render
   copy.onclick=async()=>{
     try{await navigator.clipboard.writeText(text);label.textContent='Copied'}
-    catch{const range=document.createRange();range.selectNodeContents($('preview'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);label.textContent='Text selected'}
+    catch{const range=document.createRange();range.selectNodeContents($('preview'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);label.textContent='Text selected · Copy to clipboard'}
     clearTimeout(timer);timer=setTimeout(()=>label.textContent='Copy prompt',2500)
   }
   $('privacyBtn').onclick=()=>$('privacy').showModal()
-  draw()
+  document.querySelectorAll('a[href="#join"]').forEach(a=>a.addEventListener('click',()=>{if(!form.hidden)form.elements.email.focus({preventScroll:true})}))
+  render()
 })()

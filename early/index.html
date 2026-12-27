@@ -1,44 +1,68 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Usely — Game development prompts · Early access</title><meta name="description" content="Turn game ideas, features and fixes into engine-specific instructions for your AI coding tool. Join the Usely waitlist."><meta name="theme-color" content="#0b0c11"><link rel="icon" href="/early/mark.svg"><link rel="canonical" href="https://www.usely.dev/"><link rel="stylesheet" href="/early/style.css"><script defer src="/early/landscape.js"></script><script defer src="/early/waitlist.js"></script></head><body><div class="wait">
-  <a class="skip" href="#join">Skip to waitlist</a>
-  <section id="top">
-    <div class="scene"><canvas width="640" height="384" aria-hidden="true" id="summit"></canvas></div>
-    <header class="wrap"><a href="#top" class="wordmark" aria-label="Usely home"><img width="36" height="36" alt="" src="/early/mark.svg">Usely</a>
-      <nav aria-label="Main"><a href="#examples" class="sampleLink"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4L16 10L6 16Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/></svg>See an example</a></nav>
-    </header>
-    <main id="main" class="wrap"><div class="pitch">
-      <div class="kicker"><span></span>Early access</div>
-      <h1>Build your game.<br><em>Skip the prompting.</em></h1>
-      <p class="lede">Pick a game idea, add a feature, or fix what feels off. Usely writes the instructions for your AI coding tool, tailored to your game and engine.</p>
-      <div id="join">
-        <form id="signup" method="post" action="/join-usely">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Usely — Game development prompts</title>
+<meta name="description" content="Pick a game mechanic and get a prompt tailored to Unity, Unreal, Godot, or the web. Try the playable demo and join the Usely waitlist.">
+<meta name="theme-color" content="#fff3d5"><link rel="icon" href="/early/mark.svg?v=3">
+<link rel="canonical" href="https://www.usely.dev/"><link rel="stylesheet" href="/early/style.css?v=3">
+<script defer src="/early/landscape.js?v=3"></script><script defer src="/early/waitlist.js?v=3"></script>
+</head><body>
+<div class="wait" id="top">
+<a class="trap skip" href="#join">Skip to waitlist</a>
+<main>
+<section class="world" aria-label="Usely early access">
+ <div class="valley"><canvas width="640" height="380" id="summit" role="img" aria-label="A red fox on a forest cliff above a waterfall at sunset. Play the jump to compare movement settings."></canvas></div>
+ <header class="wrap">
+  <a href="#top" class="wordmark" aria-label="Usely home"><img alt="" src="/early/mark.svg?v=3" width="38" height="38">Usely</a>
+  <nav aria-label="Main"><a href="#demo" class="demoLink">Play demo</a><a href="#faq">FAQ</a></nav>
+  <a class="count" href="#join" aria-live="polite"><svg aria-hidden="true" width="21" height="19" viewBox="0 0 21 19" fill="currentColor"><path d="M4 1h5v2h2v5H9v2H4V8H2V3h2zM2 12h9v2h2v4H0v-4h2zM13 3h4v2h2v4h-2v2h-4V9h2V5h-2zM14 13h5v2h2v3h-6v-3h-1z"/></svg><span id="countText">Waitlist</span></a>
+ </header>
+ <div class="wrap pitch">
+  <h1>Prompts for people<br>who make games.</h1>
+  <p class="lede">Pick a game idea, a feature, or a fix. Usely writes the prompt for your engine. Paste it into Cursor, Claude Code, or Codex.</p>
+  <div id="join"><form id="signup" method="post" action="/join-usely">
           <label class="trap" aria-hidden="true">Company<input autocomplete="off" name="company" tabindex="-1"></label>
           <div class="emailBox">
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
-            <input aria-label="Email address" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="Your email address" spellcheck="false" autocapitalize="none">
+            <input aria-label="Email address" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" spellcheck="false" autocapitalize="none">
           </div>
           <button class="joinBtn" type="submit">Join the waitlist</button>
         </form>
         <div class="success" hidden><span aria-hidden="true">✓</span><div><strong>You’re on the list.</strong><p>We’ll email you when early access opens.</p></div></div>
-        <p class="note" id="response" aria-live="polite">Get an email when Usely opens for early access.</p>
+        <p class="note" id="response" aria-live="polite"></p>
       </div>
-    </div></main>
-    <div class="horizon"></div>
-  </section>
-  <section id="examples" class="wrap">
-    <div class="picker"><div class="kicker"><span></span>Try an example</div><h2>What are you working on?</h2>
-      <div id="scenarios" role="group" aria-label="Example task">
-        <button aria-pressed="true" data-choice="0">Fix a jump that feels late</button>
-        <button aria-pressed="false" data-choice="1">Add a risky shortcut</button>
-        <button aria-pressed="false" data-choice="2">Start a new survival game</button>
-      </div>
-      <label for="engine">Game engine</label><select id="engine"><option>Unity</option><option>Godot</option><option>Unreal Engine</option><option>Web / JavaScript</option><option>Any engine</option></select>
-    </div>
-    <div class="excerpt">
-      <div class="promptHeader"><h3>Build prompt</h3><button id="copyExample" type="button" aria-live="polite"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M4 14H3a1 1 0 0 1-1-1V3c0-1 0-1 1-1h9a1 1 0 0 1 1 1v1"/></svg><span>Copy prompt</span></button></div>
-      <div id="preview" aria-live="polite"><p>Choose a task to see the instructions.</p></div>
-    </div>
-  </section>
-  <footer class="wrap"><a class="wordmark" href="#top"><img src="/early/mark.svg" alt="" width="27" height="27">Usely</a><button id="privacyBtn">Waitlist privacy</button><a href="#join">Join the waitlist</a></footer>
-  <dialog id="privacy"><h2>Waitlist privacy</h2><p>We store your email address and signup time so we can let you know when Usely opens. Signing up twice keeps a single entry.</p><p>We use short-lived request counts to limit spam. The signup form doesn’t create a game account or start a subscription.</p><form method="dialog"><button class="joinBtn">Close</button></form></dialog>
-</div></body></html>
+ </div>
+ <div class="playLayer">
+  <button type="button" id="jump" aria-controls="summit"><svg width="14" height="14" aria-hidden="true" viewBox="0 0 14 14"><path d="M6 0h2v2h2v2h2v2h2v2h-3V6H9V5H8v9H6V5H5v1H3v2H0V6h2V4h2V2h2z" fill="currentColor"/></svg>Jump<kbd>Space</kbd></button>
+ </div>
+</section>
+<section id="demo" aria-labelledby="demoHeading">
+ <div class="wrap demoRow">
+  <div class="controlTitle"><label for="mechanic" id="demoHeading">Try a mechanic</label>
+  <div class="selectWrap"><select id="mechanic" aria-label="Mechanic"><option>Late jumps</option><option>Short hops</option><option>Landing dust</option></select></div></div>
+  <div class="controls" role="group" aria-label="Compare movement"><button id="before" aria-pressed="false">Before</button><button id="after" aria-pressed="true">After</button></div>
+  <p id="outcome" aria-live="polite">The fox can jump for 90 ms after leaving the ledge.</p>
+  <button type="button" class="promptBtn" id="openBrief">See the prompt <span aria-hidden="true">↗</span></button>
+ </div>
+</section>
+<section class="wrap faqArea" id="faq"><h2>About Usely</h2>
+<div>
+ <details><summary>What do I get when I join?</summary><p>A spot on the waitlist. We’ll email you when we’re ready for you to try the private beta. You can play the demo and copy its prompts right now.</p></details>
+ <details><summary>Do I have to write a prompt?</summary><p>No. Choose your engine and what you want to change. Usely gives you instructions for your coding tool and a short test to run in your game. If it still feels off, tell Usely what happened to get a follow-up.</p></details>
+ <details><summary>What if I don’t have a game yet?</summary><p>Pick a genre and the kind of game you want to play. Compare three ideas and start a project with the one you like. Your first prompt covers the smallest playable version.</p></details>
+ <details><summary>Which engines can I use?</summary><p>Usely has guidance for Unity, Unreal Engine, Godot, Three.js and Roblox Studio. Choose “Any engine” if you haven’t picked one yet.</p></details>
+ <details><summary>Does Usely edit my files?</summary><p>No. Copy the prompt into your coding tool. You decide which changes to keep in your game.</p></details>
+</div></section>
+</main>
+<footer class="wrap"><a href="#top" class="wordmark" aria-label="Usely home"><img src="/early/mark.svg?v=3" width="25" height="25" alt="">Usely</a><button id="privacyBtn" type="button">Privacy</button><a href="#join">Join the waitlist ↑</a></footer>
+<dialog id="privacy"><h2>Waitlist privacy</h2><p>We store your email address and signup time so we can let you know when Usely opens. The public count includes each address once. Your email stays private.</p><p>We use short-lived request counts to limit spam. The signup form doesn’t create a game account or start a subscription.</p><form method="dialog"><button class="joinBtn">Close</button></form></dialog>
+<dialog id="briefDialog" aria-labelledby="briefTitle">
+ <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+ <div class="tag">Movement demo</div><h2 id="briefTitle">Late jumps</h2>
+ <label for="engine">Game engine</label>
+ <select id="engine"><option>Unity</option><option>Godot 4</option><option>Unreal Engine</option><option>Web / JavaScript</option></select>
+ <div id="preview" aria-live="polite"></div>
+ <button id="copyExample" class="joinBtn"><span>Copy prompt</span></button>
+</dialog>
+</div>
+</body></html>
