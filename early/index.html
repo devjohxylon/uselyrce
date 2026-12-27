@@ -1,11 +1,37 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Usely — Game development prompts</title>
-<meta name="description" content="Pick a game mechanic and get a prompt tailored to Unity, Unreal, Godot, or the web. Try the playable demo and join the Usely waitlist.">
-<meta name="theme-color" content="#fff3d5"><link rel="icon" href="/early/mark.svg?v=3">
-<link rel="canonical" href="https://www.usely.dev/"><link rel="stylesheet" href="/early/style.css?v=3">
-<script defer src="/early/landscape.js?v=3"></script><script defer src="/early/waitlist.js?v=3"></script>
+<title>Usely — AI Prompts for Game Development</title>
+<meta name="description" content="Choose a game mechanic and get a ready-to-use AI coding prompt for Unity, Unreal, Godot, or JavaScript. Play the demos and join the Usely waitlist.">
+<meta name="application-name" content="Usely">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#fff2d5">
+<link rel="canonical" href="https://www.usely.dev/">
+<link rel="icon" type="image/svg+xml" href="/early/mark.svg?v=4">
+<link rel="icon" sizes="48x48" href="/early/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/early/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Usely">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://www.usely.dev/">
+<meta property="og:title" content="Usely — AI Prompts for Game Development">
+<meta property="og:description" content="Choose a game mechanic and get a ready-to-use AI coding prompt for Unity, Unreal, Godot, or JavaScript. Play the demos and join the Usely waitlist.">
+<meta property="og:image" content="https://www.usely.dev/early/usely-trail.png">
+<meta property="og:image:secure_url" content="https://www.usely.dev/early/usely-trail.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Usely — Prompts for people who make games. A pixel-art fox overlooks a waterfall at sunset.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Usely — AI Prompts for Game Development">
+<meta name="twitter:description" content="Choose a game mechanic and get a ready-to-use AI coding prompt for Unity, Unreal, Godot, or JavaScript. Play the demos and join the Usely waitlist.">
+<meta name="twitter:image" content="https://www.usely.dev/early/usely-trail.png">
+<meta name="twitter:image:alt" content="Usely — Prompts for people who make games. A pixel-art fox overlooks a waterfall at sunset.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.usely.dev/#website","url":"https://www.usely.dev/","name":"Usely","description":"Choose a game mechanic and get a ready-to-use AI coding prompt for Unity, Unreal, Godot, or JavaScript. Play the demos and join the Usely waitlist.","inLanguage":"en-US"},{"@type":"WebApplication","@id":"https://www.usely.dev/#usely","url":"https://www.usely.dev/","name":"Usely","description":"Choose a game mechanic and get a ready-to-use AI coding prompt for Unity, Unreal, Godot, or JavaScript. Play the demos and join the Usely waitlist.","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","image":"https://www.usely.dev/early/usely-trail.png","featureList":["Game ideas by genre","Engine-specific prompts","Before and after gameplay demos"],"isPartOf":{"@id":"https://www.usely.dev/#website"}}]}</script>
+<link rel="stylesheet" href="/early/style.css?v=4">
+<script defer src="/early/landscape.js?v=4"></script>
+<script defer src="/early/worlds.js?v=4"></script>
+<script defer src="/early/waitlist.js?v=4"></script>
 </head><body>
 <div class="wait" id="top">
 <a class="trap skip" href="#join">Skip to waitlist</a>
@@ -14,8 +40,8 @@
  <div class="valley"><canvas width="640" height="380" id="summit" role="img" aria-label="A red fox on a forest cliff above a waterfall at sunset. Play the jump to compare movement settings."></canvas></div>
  <header class="wrap">
   <a href="#top" class="wordmark" aria-label="Usely home"><img alt="" src="/early/mark.svg?v=3" width="38" height="38">Usely</a>
-  <nav aria-label="Main"><a href="#demo" class="demoLink">Play demo</a><a href="#faq">FAQ</a></nav>
-  <a class="count" href="#join" aria-live="polite"><svg aria-hidden="true" width="21" height="19" viewBox="0 0 21 19" fill="currentColor"><path d="M4 1h5v2h2v5H9v2H4V8H2V3h2zM2 12h9v2h2v4H0v-4h2zM13 3h4v2h2v4h-2v2h-4V9h2V5h-2zM14 13h5v2h2v3h-6v-3h-1z"/></svg><span id="countText">Waitlist</span></a>
+  <nav aria-label="Main"><a href="#demo" class="demoLink">Play demo</a><a href="#unlocks">Unlocks</a><a href="#faq">FAQ</a></nav>
+  <a class="count" href="#unlocks" aria-live="polite"><svg aria-hidden="true" width="21" height="19" viewBox="0 0 21 19" fill="currentColor"><path d="M4 1h5v2h2v5H9v2H4V8H2V3h2zM2 12h9v2h2v4H0v-4h2zM13 3h4v2h2v4h-2v2h-4V9h2V5h-2zM14 13h5v2h2v3h-6v-3h-1z"/></svg><span id="countText">Waitlist</span></a>
  </header>
  <div class="wrap pitch">
   <h1>Prompts for people<br>who make games.</h1>
@@ -42,7 +68,70 @@
   <div class="selectWrap"><select id="mechanic" aria-label="Mechanic"><option>Late jumps</option><option>Short hops</option><option>Landing dust</option></select></div></div>
   <div class="controls" role="group" aria-label="Compare movement"><button id="before" aria-pressed="false">Before</button><button id="after" aria-pressed="true">After</button></div>
   <p id="outcome" aria-live="polite">The fox can jump for 90 ms after leaving the ledge.</p>
-  <button type="button" class="promptBtn" id="openBrief">See the prompt <span aria-hidden="true">↗</span></button>
+  <button type="button" class="promptBtn" id="openBrief">See the prompt </button>
+ </div>
+</section>
+<section class="milestones" id="unlocks" aria-label="Community progress">
+ <div class="wrap">
+  <div class="trailHead">
+   <h2>Waitlist unlocks</h2>
+   <span id="trailTally" aria-live="polite">Checking signups…</span>
+  </div>
+  <div class="trailMap" role="group" aria-label="View a milestone">
+    <div class="trailTrack" aria-hidden="true"></div>
+   <button type="button" class="goal" aria-pressed="true" data-at="25"><canvas aria-hidden="true" width="40" height="28"></canvas><span>25</span><strong>Arctic fox</strong></button>
+   <button type="button" class="goal" aria-pressed="false" data-at="50"><canvas aria-hidden="true" width="40" height="28"></canvas><span>50</span><strong>Night sky</strong></button>
+   <button type="button" class="goal" aria-pressed="false" data-at="100"><canvas aria-hidden="true" width="40" height="28"></canvas><span>100</span><strong>Air dash</strong></button>
+   <button type="button" class="goal" aria-pressed="false" data-at="250"><canvas aria-hidden="true" width="40" height="28"></canvas><span>250</span><strong>Hidden grotto</strong></button>
+   <button type="button" class="goal" aria-pressed="false" data-at="500"><canvas aria-hidden="true" width="40" height="28"></canvas><span>500</span><strong>First beta wave</strong></button>
+  </div>
+  <div class="milestoneNote"><p id="explain" aria-live="polite">Every signup counts toward the next unlock.</p>
+  <a href="#join" id="claim">Join the waitlist</a></div>
+ </div>
+</section>
+<section class="chapter cave" id="cave" aria-labelledby="caveHeading" data-before="The torch burns, but the bridge stays dark." data-after="The torch lights the boards and casts a reflection in the water.">
+ <div class="art"><canvas width="540" height="230" role="img" aria-label="Fox by a torch in a crystal cavern above an underground pool."></canvas></div>
+ <div class="wrap">
+  <div class="legend">
+   <div class="chapterIndex">Cavern<span></span>Lighting</div>
+   <h2 id="caveHeading">Light the bridge.</h2>
+   <p aria-live="polite">The torch lights the boards and casts a reflection in the water.</p>
+   <div class="actions"><div class="controls" role="group" aria-label="Compare Lighting">
+    <button type="button" data-compare="before" aria-pressed="false">Before</button><button type="button" data-compare="after" aria-pressed="true">After</button></div>
+    <button type="button" class="replay" aria-label="Replay cavern demo"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 3v5h5M3 8a6.3 6.3 0 1 1 1 5" stroke="currentColor" stroke-width="2"/></svg>Replay</button>
+   </div>
+   <button type="button" class="promptBtn showWorld">See the prompt</button>
+  </div>
+ </div>
+</section>
+<section class="chapter castle" id="castle" aria-labelledby="castleHeading" data-before="The knight swings the instant the fox is in range." data-after="The knight raises its blade 450 ms before striking. Watch for the glint.">
+ <div class="art"><canvas width="540" height="230" role="img" aria-label="A fox faces an armored knight on the battlements of a ruined castle."></canvas></div>
+ <div class="wrap">
+  <div class="legend">
+   <div class="chapterIndex">Castle<span></span>Enemy AI</div>
+   <h2 id="castleHeading">Read the attack.</h2>
+   <p aria-live="polite">The knight raises its blade 450 ms before striking. Watch for the glint.</p>
+   <div class="actions"><div class="controls" role="group" aria-label="Compare Enemy AI">
+    <button type="button" data-compare="before" aria-pressed="false">Before</button><button type="button" data-compare="after" aria-pressed="true">After</button></div>
+    <button type="button" class="replay" aria-label="Replay castle demo"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 3v5h5M3 8a6.3 6.3 0 1 1 1 5" stroke="currentColor" stroke-width="2"/></svg>Replay</button>
+   </div>
+   <button type="button" class="promptBtn showWorld">See the prompt</button>
+  </div>
+ </div>
+</section>
+<section class="chapter peak" id="peak" aria-labelledby="peakHeading" data-before="The snow falls straight down. The flag hangs still." data-after="One gust catches the flag, lifts powder off the ridge and bends the falling snow.">
+ <div class="art"><canvas width="540" height="230" role="img" aria-label="A fox near a pennant on a snowy mountain ridge."></canvas></div>
+ <div class="wrap">
+  <div class="legend">
+   <div class="chapterIndex">Summit<span></span>Weather</div>
+   <h2 id="peakHeading">Send a gust.</h2>
+   <p aria-live="polite">One gust catches the flag, lifts powder off the ridge and bends the falling snow.</p>
+   <div class="actions"><div class="controls" role="group" aria-label="Compare Weather">
+    <button type="button" data-compare="before" aria-pressed="false">Before</button><button type="button" data-compare="after" aria-pressed="true">After</button></div>
+    <button type="button" class="replay" aria-label="Replay summit demo"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 3v5h5M3 8a6.3 6.3 0 1 1 1 5" stroke="currentColor" stroke-width="2"/></svg>Replay</button>
+   </div>
+   <button type="button" class="promptBtn showWorld">See the prompt</button>
+  </div>
  </div>
 </section>
 <section class="wrap faqArea" id="faq"><h2>About Usely</h2>
@@ -55,10 +144,10 @@
 </div></section>
 </main>
 <footer class="wrap"><a href="#top" class="wordmark" aria-label="Usely home"><img src="/early/mark.svg?v=3" width="25" height="25" alt="">Usely</a><button id="privacyBtn" type="button">Privacy</button><a href="#join">Join the waitlist ↑</a></footer>
-<dialog id="privacy"><h2>Waitlist privacy</h2><p>We store your email address and signup time so we can let you know when Usely opens. The public count includes each address once. Your email stays private.</p><p>We use short-lived request counts to limit spam. The signup form doesn’t create a game account or start a subscription.</p><form method="dialog"><button class="joinBtn">Close</button></form></dialog>
+<dialog id="privacy"><h2>Waitlist privacy</h2><p>We store your email address and signup time so we can let you know when Usely opens. The public count includes each address once. Your email stays private.</p><p>We use short-lived request counts to limit spam. The signup form doesn’t create a game account or start a subscription.</p><p>We count visits, signups, demos played, engine choices and prompt copies using a random browser ID and a broad source like Reddit. These stats are separate from the waitlist. We keep up to 30 days of activity and honor Global Privacy Control and Do Not Track.</p><p><label><input type="checkbox" id="noMetrics"> Skip analytics on this browser</label></p><form method="dialog"><button class="joinBtn">Close</button></form></dialog>
 <dialog id="briefDialog" aria-labelledby="briefTitle">
  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
- <div class="tag">Movement demo</div><h2 id="briefTitle">Late jumps</h2>
+ <div id="promptGroup" class="tag">Movement demo</div><h2 id="briefTitle">Late jumps</h2>
  <label for="engine">Game engine</label>
  <select id="engine"><option>Unity</option><option>Godot 4</option><option>Unreal Engine</option><option>Web / JavaScript</option></select>
  <div id="preview" aria-live="polite"></div>

@@ -8,7 +8,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { renderEntries } from "../src/server/site/changelog.js";
 import { renderFaq } from "../src/server/site/faq.js";
-import { applyShell, PAGES, renderRobots, renderSitemap } from "../src/server/site/shell.js";
+import { applyShell, PAGES, renderRobots, SITE_URL } from "../src/server/site/shell.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = path.join(root, "public");
@@ -22,9 +22,10 @@ const read = (file) => readFileSync(path.join(site, file), "utf8");
 const write = (file, contents) => writeFileSync(path.join(out, file), contents);
 
 for (const meta of Object.values(PAGES)) {
+  if (meta.out === "index.html") continue;
   write(
     meta.out,
-    applyShell(read(meta.file))
+    applyShell(read(meta.file)).replace("</head>", '<meta name="robots" content="noindex, follow" />\n</head>')
       .replace("<!--ENTRIES-->", () => renderEntries())
       .replace("<!--FAQ-->", () => renderFaq()),
   );
@@ -32,12 +33,14 @@ for (const meta of Object.values(PAGES)) {
 
 write("site.css", read("site.css"));
 write("legal.css", read("legal.css"));
-write("sitemap.xml", renderSitemap());
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE_URL}/</loc></url></urlset>`);
 write("robots.txt", renderRobots());
 
 cpSync(path.join(assets, "usely-logo.png"), path.join(out, "logo.png"));
-cpSync(path.join(assets, "usely-logo.png"), path.join(out, "favicon.ico"));
-cpSync(path.join(assets, "og.png"), path.join(out, "og.png"));
+cpSync(path.join(root, "early", "favicon.ico"), path.join(out, "favicon.ico"));
+cpSync(path.join(root, "early", "apple-touch-icon.png"), path.join(out, "apple-touch-icon.png"));
+cpSync(path.join(root, "early", "usely-trail.png"), path.join(out, "og.png"));
 cpSync(path.join(assets, "fonts"), path.join(out, "fonts"), { recursive: true });
 
 console.log(`Marketing site built to public/ (${Object.keys(PAGES).length} pages)`);

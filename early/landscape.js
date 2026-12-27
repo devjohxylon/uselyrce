@@ -58,6 +58,7 @@
   [[6,-8,-5],[5,1,-5]], [[2,-6,-4],[0,2,-4]]
  ]
  window.drawFox=function(ctx,x,y,t,pose,scale=1){
+  const tint=window.uselyFrost?{d:'#26335c',b:'#526b96',r:'#87afd5',o:'#ccefff',h:'#ebfaff',w:'#fffef8',c:'#aecee1'}:null
   const run=pose==='run',up=pose==='jump',fall=pose==='fall'
   const f=(Math.floor(t*14)%6+6)%6, beat=Math.sin(t*3.1)
   const breath=run?-[1,0,0,1,1,0][f]:up?-1:fall?0:beat>.55?-1:0
@@ -68,7 +69,7 @@
   ctx.scale(scale,scale)
   function dot(x,y,v){
    if(!colors[v])return
-   ctx.fillStyle=colors[v];ctx.fillRect(x,y,1,1)
+   ctx.fillStyle=tint?.[v]||colors[v];ctx.fillRect(x,y,1,1)
   }
   function paint(rows,x,y,offset){
    rows.forEach((row,j)=>{
@@ -293,6 +294,24 @@
   }
   gradient(R(H*.911),H-R(H*.911),[[0,'#102e2c00'],[1,'#102e2c']])
   flies=Array.from({length:31},()=>[rand()*W,H*(.63+rand()*.33),rand()*pi*2])
+  if(window.uselyNight){
+   const data=a.getImageData(0,0,W,H),p=data.data
+   for(let i=0;i<p.length;i+=4){
+    const v=(p[i]+p[i+1]+p[i+2])/765
+    p[i]=6+p[i]*.13;p[i+1]=20+p[i+1]*.18;p[i+2]=38+v*48+p[i+2]*.185
+   }
+   a.putImageData(data,0,0)
+   for(let j=0;j<132;j++){
+    const x=range(0,W),y=range(0,H*.45)
+    if(Math.hypot(x-sunx,y-suny)<radius+4)continue
+    box(x,y,1,1,'#f5ebc6c4')
+    if(j%11===0){box(x-1,y,3,1,'#fffad299');box(x,y-1,1,3,'#fffad299')}
+   }
+   disc(sunx,suny,radius,radius,'#fff8d2')
+   disc(sunx-radius*.27,suny-radius*.22,radius*.85,radius*.85,'#293d70')
+   for(let i=0;i<fall.length;i++)box(fall[i][0],fall[i][1],1,H-fall[i][1],'#7bcfff77')
+   gradient(R(H*.91),H-R(H*.91),[[0,'#102e2c00'],[1,'#102e2c']])
+  }
   motion=null;el.closest('.world').classList.remove('playing');render(0)
  }
  function render(t){
@@ -308,11 +327,18 @@
   if(motion){
    const {start,kind,after}=motion,dt=max(0,(performance.now()-start)/1000)
    const takeoff=.44,late=kind===0,miss=late&&!after,small=kind===1&&after,launch=takeoff+(late?.06:0),air=small?.64:.91
+   const dash=kind===3&&after
    const apex=min(51,H*.21)*(small?.49:1),travel=B-A+9
    let u=(dt-launch)/air
    if(dt<takeoff){x=X+(A-X)*(dt/takeoff);pose='run'}
    else if(miss||dt<launch){const z=dt-takeoff;x=A+min(travel*.65,z*travel/.95);y=Y+H*1.32*z*z;pose='fall'}
-   else if(u<1){x=A+travel*(dt-takeoff)/air;y=Y-4*apex*u*(1-u);pose=u<.5?'jump':'fall'}
+   else if(u<1){
+    const q=dash?u<.37?u*.6:u<.55?.222+(u-.37)*2.8:.726+(u-.55)*(.274/.45):(dt-takeoff)/air
+    x=A+travel*q;y=Y-4*apex*u*(1-u);pose=u<.5?'jump':'fall'
+    if(dash&&u>.37&&u<.67){
+     for(let j=0;j<7;j++)box(x-20-(j%3)*6,y-3-j*2,12+(j%4)*3,1,j%2?'#fffad8':'#91fffe',c)
+    }
+   }
    else{
     landed=dt-launch-air
     x=B+9+travel*(launch-takeoff)/air
@@ -328,7 +354,9 @@
   if(y<=Y+1)box(x-9,Y,18,1,'#6b3926',c)
   window.drawFox(c,R(x),R(y),t,pose,1)
  }
+ let visible=true
  function frame(now){
+  if(!visible||document.hidden){raf=null;return}
   if((!reduced.matches||motion)&&now-last>1000/36){last=now;render(now/1000)}
   if(!reduced.matches||motion)raf=requestAnimationFrame(frame)
   else raf=null
@@ -338,6 +366,9 @@
   motion={kind,after,start:performance.now()}
   el.closest('.world').classList.add('playing');startFrames()
  }
+ window.uselyClothes=()=>{el.closest('.world').classList.toggle('night',!!window.uselyNight);scene();startFrames()}
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)startFrames()}).observe(el)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)startFrames()})
  scene();startFrames()
  let resize
  window.addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(scene,110)})
