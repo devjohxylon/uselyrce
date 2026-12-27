@@ -41,3 +41,11 @@ cpSync(path.join(assets, "og.png"), path.join(out, "og.png"));
 cpSync(path.join(assets, "fonts"), path.join(out, "fonts"), { recursive: true });
 
 console.log(`Marketing site built to public/ (${Object.keys(PAGES).length} pages)`);
+
+// Swap only the public storefront during Usely early access. Retain the
+// original Rust templates for the existing app and a one-commit rollback.
+cpSync(path.join(root, 'early'), path.join(out, 'early'), {
+  recursive: true,
+  filter: source => path.basename(source) !== 'index.html',
+});
+cpSync(path.join(root, 'early', 'index.html'), path.join(out, 'index.html'));

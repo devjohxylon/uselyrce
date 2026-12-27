@@ -4,6 +4,9 @@
   "outputDirectory": "public",
   "installCommand": "echo skip",
   "cleanUrls": true,
+  "rewrites": [
+    { "source": "/join-usely", "destination": "https://usely-early-access.devxylon.chatgpt.site/api/usely-waitlist" }
+  ],
   "redirects": [
     { "source": "/signup", "destination": "https://app.usely.dev/signup" },
     { "source": "/setup", "destination": "https://app.usely.dev/setup" },
