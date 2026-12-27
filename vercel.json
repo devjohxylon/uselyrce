@@ -8,6 +8,7 @@
     { "source": "/join-usely", "destination": "https://usely-early-access.devxylon.chatgpt.site/api/usely-waitlist" }
   ],
   "redirects": [
+    { "source": "/studio", "destination": "https://usely-games.devxylon.chatgpt.site/", "permanent": false },
     { "source": "/signup", "destination": "https://app.usely.dev/signup" },
     { "source": "/setup", "destination": "https://app.usely.dev/setup" },
     { "source": "/admin", "destination": "https://app.usely.dev/admin" },
