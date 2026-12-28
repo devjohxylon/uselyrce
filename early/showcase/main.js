@@ -77,6 +77,18 @@ function sync(){
  toggle.setAttribute('aria-label',playing?'Pause':'Play')
  clock()
 }
+// Give each example its own controls. A press that starts in one scene can
+// never be retargeted to the next prompt while scrolling or animating.
+const actions=new Map()
+const actionTemplate=$('#feature .actions')
+for(const part of sections.filter(item=>item.title)){
+ const group=actionTemplate.cloneNode(true)
+ const primary=group.querySelector('.primary'),related=group.querySelector('.browse')
+ primary.onclick=()=>byId(part.id)
+ related.innerHTML=part.label+svg('diag')
+ related.onclick=()=>byId(part.more)
+ actions.set(part.id,group)
+}
 function choose(i){
  if(scene===i)return
  const part=sections[i]
@@ -92,12 +104,14 @@ function choose(i){
   $('#category').textContent=part.type
   $('#title').textContent=part.title
   $('#explain').textContent=part.copy
-  $('#related').innerHTML=part.label+svg('diag')
+  $('#feature .actions').replaceWith(actions.get(part.id))
  }
  if(!reduced.matches&&!cinematic&&visible){
   const box=i===0?$('#home'):i===4?$('#menu'):$('#feature')
   box.getAnimations().forEach(a=>a.cancel())
-  box.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:410,easing:'cubic-bezier(.2,.6,.25,1)'})
+  box.animate([{opacity:0},{opacity:1}],{duration:350,easing:'ease-out'})
+  const title=box.querySelector('h1,h2,.gameName')
+  title.animate([{transform:'translateY(9px)'},{transform:'none'}],{duration:370,easing:'cubic-bezier(.2,.6,.25,1)'})
  }
  // Fetch posters for neighboring shots. Leave the video decoders idle until the transition starts.
  for(const k of [i-1,i,i+1])if(films[k])prepare(k,false)
@@ -173,11 +187,11 @@ function dissolve(a,b,target){
 }
 function read(){
  scrollFrame=0
- if(jump)return
+ if(jump||drawer.open||privacy.open)return
  const p=clamp(-$('#join').getBoundingClientRect().top/($('#join').offsetHeight-hero.offsetHeight))*4.3
  const a=Math.min(4,Math.floor(p)),b=Math.min(4,a+1)
  clearTimeout(settle);cancelAnimationFrame(ease)
- if(a===0){draw(0,1,smooth((p-.035)/.86));return}
+ if(a===0){draw(0,1,smooth((p-.078)/.875));return}
  const t=smooth((p-a-.17)/.69)
  dissolve(a,b,t)
  if(t>0&&t<1&&!reduced.matches)settle=setTimeout(()=>dissolve(a,b,Math.round(t)),175)
@@ -203,7 +217,13 @@ function go(i){
  tick(begin)
 }
 tabs.forEach((el,i)=>el.onclick=()=>go(i))
-$('#down').onclick=()=>scene===4?$('#prompts').scrollIntoView({behavior:reduced.matches?'instant':'smooth'}):go(scene+1)
+let pressedScene
+$('#down').addEventListener('pointerdown',()=>{pressedScene=scene})
+$('#down').onclick=event=>{
+ const current=event.detail&&pressedScene!=null?pressedScene:scene
+ pressedScene=null
+ current===4?$('#prompts').scrollIntoView({behavior:reduced.matches?'instant':'smooth'}):go(current+1)
+}
 $('#toggle').onclick=()=>{playing=!playing;sync();waterline()}
 function resize(){
  surface.width=Math.min(1600,hero.offsetWidth);surface.height=Math.min(1100,hero.offsetHeight)
@@ -213,7 +233,7 @@ window.addEventListener('resize',resize)
 window.addEventListener('scroll',queue,{passive:true})
 window.addEventListener('pageshow',queue)
 document.addEventListener('visibilitychange',()=>{sync();waterline()})
-privacy.addEventListener('close',sync)
+privacy.addEventListener('close',()=>{sync();queue()})
 $('#privacyBtn').addEventListener('click',sync)
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync();waterline()}).observe(hero)
 reduced.addEventListener('change',()=>{playing=!reduced.matches;read();sync()})
@@ -269,9 +289,12 @@ document.addEventListener('keydown',e=>{
  if(e.key===' '&&!e.target.matches('a,button')){e.preventDefault();$('#toggle').click()}
 })
 resize()
-function byId(id){openPrompt(library.findIndex(entry=>entry.id===id))}
+function byId(id){
+ const index=library.findIndex(entry=>entry.id===id)
+ if(index>=0)openPrompt(index)
+}
 for(const el of all('[data-prompt]'))el.onclick=()=>byId(el.dataset.prompt)
-$('#related').onclick=()=>byId(sections[scene].more)
+
 
 const selectors=all('select')
 for(const s of selectors){
@@ -321,18 +344,19 @@ function write(){
  reset()
 }
 function openPrompt(n){
+ clearTimeout(settle);cancelAnimationFrame(ease);cancelAnimationFrame(jump?.raf);jump=null
  selected=n
  write()
  drawer.showModal()
  sync()
 }
-$('#open').onclick=()=>byId(sections[scene].id)
+
 $('#close').onclick=()=>drawer.close()
 drawer.addEventListener('click',e=>{
  const r=drawer.getBoundingClientRect()
  if(e.target===drawer && (e.clientX<r.x||e.clientX>r.right))drawer.close()
 })
-drawer.addEventListener('close',()=>{version++;clearTimeout(delay);$('#extra').replaceChildren();sync()})
+drawer.addEventListener('close',()=>{version++;clearTimeout(delay);$('#extra').replaceChildren();sync();queue()})
 $('#take').onclick=async()=>{
  const n=version
  let ok=false
