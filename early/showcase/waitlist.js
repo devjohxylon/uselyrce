@@ -34,6 +34,7 @@
   }
   function track(event,item){
    if(!visit.visitor||off.checked)return
+   identify();if(!visit.visitor)return
    fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
     body:JSON.stringify({...visit,event,item})}).catch(()=>{})
   }
@@ -63,6 +64,7 @@
     const timer = setTimeout(() => controller.abort(), 15000)
     const error = 'We couldn’t confirm your signup. Please try again.'
     try {
+      identify()
       const res = await fetch(form.action, {
         method: 'POST', headers: {'Content-Type':'application/json'},
         body: JSON.stringify({...visit,email,notice:'early-v2',company:form.elements.company.value}),
@@ -96,9 +98,9 @@
       if(!res.ok)throw Error()
       const {count}=await res.json()
       if(seq===latest&&Number.isSafeInteger(count)&&count>=0){$('countText').textContent=count.toLocaleString('en-US')+' on the waitlist'
-       $('tally').textContent=count.toLocaleString('en-US')+' / 500 signups'
+       $('tally').textContent=count.toLocaleString('en-US')+' on the waitlist'
        $('unlocks').hidden=false
-       $('unlocks').querySelector('progress').value=Math.min(count,500)
+
       }else if(seq===latest)throw Error()
     }catch{ if(seq===latest)$('countText').textContent='Early access' }
   }
@@ -106,5 +108,6 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateCount()})
   setInterval(()=>{if(!document.hidden)updateCount()},60000)
   document.addEventListener('chapterMetric',e=>track(e.detail.kind,e.detail.item))
-  document.addEventListener('enginechoice',e=>track('engine',e.detail==='Three.js'?'Web / JavaScript':e.detail))
+
 })()
+

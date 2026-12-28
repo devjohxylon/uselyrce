@@ -22,10 +22,10 @@ const read = (file) => readFileSync(path.join(site, file), "utf8");
 const write = (file, contents) => writeFileSync(path.join(out, file), contents);
 
 for (const meta of Object.values(PAGES)) {
-  if (meta.out === "index.html") continue;
+  if (!["status.html", "changelog.html", "pricing.html"].includes(meta.out)) continue;
   write(
     meta.out,
-    applyShell(read(meta.file)).replace("</head>", '<meta name="robots" content="noindex, follow" />\n</head>')
+    applyShell(read(meta.file)).replaceAll('<a href="/docs">Docs</a>', "").replace("</head>", '<meta name="robots" content="noindex, follow" />\n</head>')
       .replace("<!--ENTRIES-->", () => renderEntries())
       .replace("<!--FAQ-->", () => renderFaq()),
   );
@@ -43,20 +43,31 @@ cpSync(path.join(root, "early", "apple-touch-icon.png"), path.join(out, "apple-t
 cpSync(path.join(root, "early", "showcase", "share.png"), path.join(out, "og.png"));
 cpSync(path.join(assets, "fonts"), path.join(out, "fonts"), { recursive: true });
 
-console.log(`Marketing site built to public/ (${Object.keys(PAGES).length} pages)`);
-
-// Swap only the public storefront during Usely early access. Retain the
-// original Rust templates for the existing app and a one-commit rollback.
-cpSync(path.join(root, 'early'), path.join(out, 'early'), {
-  recursive: true,
-  filter: source => path.basename(source) !== 'index.html',
-});
-cpSync(path.join(root, 'early', 'index.html'), path.join(out, 'index.html'));
-
-// Publish the game-development guides, policies and contact forms at clean URLs.
-const publicPages = ["docs", "faq", "privacy", "terms", "contact"];
+// The public showcase is a finite set of films and excerpts. Never copy a
+// whole historical checkout into the public directory.
+const early = path.join(root, "early");
+const showcase = path.join(early, "showcase");
+const dest = path.join(out, "early", "showcase");
+mkdirSync(dest, { recursive: true });
+for (const icon of ["favicon.ico", "apple-touch-icon.png"]) {
+  cpSync(path.join(early, icon), path.join(out, "early", icon));
+}
+cpSync(path.join(early, "index.html"), path.join(out, "index.html"));
+const staticFiles = [
+  "main.js", "waitlist.js", "pages.js", "pages.css", "style.css", "mark.svg", "share.png",
+  "regular.woff", "bold.woff", "heavy.woff", "mono.woff",
+  "inter-license.txt", "dm-sans-license.txt", "dm-mono-license.txt",
+];
+const shots = ["surf", "swell", "below", "reef", "rig", "hook", "deck", "pvp", "optic", "third", "harbor"];
+for (const shot of shots) {
+  for (const prefix of ["", "before-"]) {
+    staticFiles.push(prefix + shot + ".mp4", prefix + shot + ".jpg");
+  }
+}
+for (const file of staticFiles) cpSync(path.join(showcase, file), path.join(dest, file));
+const publicPages = ["faq", "privacy", "terms", "contact"];
 for (const slug of [...publicPages, "unsubscribe"]) {
-  cpSync(path.join(root, "early", "showcase", slug + ".html"), path.join(out, slug + ".html"));
+  cpSync(path.join(showcase, slug + ".html"), path.join(out, slug + ".html"));
 }
 const sitemapEntries = ["", ...publicPages].map(slug =>
   `  <url><loc>${SITE_URL}/${slug}</loc></url>`
@@ -65,3 +76,4 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapEntries}
 </urlset>`);
+console.log("Built Usely waitlist with " + shots.length + " film pairs.");
