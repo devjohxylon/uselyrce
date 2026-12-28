@@ -162,95 +162,74 @@
 </section>
 <section class="wrap roadmap" id="roadmap" aria-labelledby="roadTitle">
  <div class="roadHeading">
-  <h2 id="roadTitle">Roadmap</h2>
-  <p>Select a stage to explore the features and try a scene.</p>
+  <h2 id="roadTitle">Product roadmap</h2>
+  <p>We’re opening access in stages. We haven’t set a public launch date yet.</p>
  </div>
- <div class="milestones" role="tablist" aria-label="Roadmap stages">
-  <button type="button" id="phaseBeta" role="tab" aria-controls="roadBeta" aria-selected="true">
-   <span class="stationIcon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>
-   <span class="phase">In beta</span><span class="shortName">Tests</span><strong>Mechanic tests</strong>
+ <div class="milestones" role="tablist" aria-label="Usely releases">
+  <button type="button" id="phasePrivate" role="tab" aria-controls="roadPrivate" aria-selected="true" tabindex="0" aria-label="Now · Private beta">
+   <span class="stationIcon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#layers"/></svg></span>
+   <span class="phase">Now</span><strong>Private beta</strong><span class="shortName">Beta</span>
   </button>
-  <button type="button" id="phaseUnity" role="tab" aria-controls="roadUnity" aria-selected="false" tabindex="-1">
-   <span class="stationIcon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg></span>
-   <span class="phase">Up next</span><span class="shortName">Unity</span><strong>Unity test projects</strong>
+  <button type="button" id="phaseAccess" role="tab" aria-controls="roadAccess" aria-selected="false" tabindex="-1" aria-label="Up next · Expanded beta">
+   <span class="stationIcon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg></span>
+   <span class="phase">Up next</span><strong>Expanded beta</strong><span class="shortName">Invites</span>
   </button>
-  <button type="button" id="phaseGameplay" role="tab" aria-controls="roadGameplay" aria-selected="false" tabindex="-1">
-   <span class="stationIcon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5q-1 5-5 1l-2-2H9l-2 2q-4 4-5-1l1-5q1-6 5-6zM6 11h4M8 9v4m7-1h.1M18 10h.1"/></svg></span>
-   <span class="phase">Later</span><span class="shortName">Gameplay</span><strong>More game systems</strong>
+  <button type="button" id="phaseLaunch" role="tab" aria-controls="roadLaunch" aria-selected="false" tabindex="-1" aria-label="Planned · Public launch">
+   <span class="stationIcon"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg></span>
+   <span class="phase">Planned</span><strong>Public launch</strong><span class="shortName">Launch</span>
   </button>
-  <button type="button" id="phaseVersions" role="tab" aria-controls="roadVersions" aria-selected="false" tabindex="-1">
-   <span class="stationIcon"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 8v8m12-7c0 8-12 1-12 7"/></svg></span>
-   <span class="phase">Exploring</span><span class="shortName">Upgrades</span><strong>Engine upgrades</strong>
+  <button type="button" id="phaseBeyond" role="tab" aria-controls="roadBeyond" aria-selected="false" tabindex="-1" aria-label="Exploring · Beyond launch">
+   <span class="stationIcon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 7.5 8 6a3.5 3.5 0 1 0-5 5l3 3a3.5 3.5 0 0 0 5 0l2-2m1.5 4.5L16 18a3.5 3.5 0 1 0 5-5l-3-3a3.5 3.5 0 0 0-5 0l-2 2"/></svg></span>
+   <span class="phase">Exploring</span><strong>Beyond launch</strong><span class="shortName">Beyond</span>
   </button>
  </div>
- <div id="roadBeta" role="tabpanel" aria-labelledby="phaseBeta" class="roadStory">
-  <div class="roadWords">
-   <h3>Why does the sand dry faster at 120 Hz?</h3>
-   <p>At 120 updates per second, a fixed fade runs four times as often as it does at 30. Usely gives your coding tool a prompt to base drying on elapsed time instead.</p>
-   <p>Run three checks in your game. If the timing is right but the wet patch moves with the camera, your next prompt focuses on keeping it anchored to the beach.</p>
-   <div class="roadNote"><b>Available by invitation</b><p>Try wet sand, buoy spray, bubbles, fish movement, jump timing and camera collision. Four include runnable Godot 4.8 projects.</p></div>
+ <div id="roadPrivate" role="tabpanel" aria-labelledby="phasePrivate" class="release" tabindex="0">
+  <div class="releaseIntro">
+   <h3>Usely Studio is in private beta.</h3>
+   <p>Invited developers can plan a game, get prompts for their coding assistant and keep track of what worked, all in one project.</p>
+   <a class="join" href="#join">Join the waitlist</a>
   </div>
-  <div class="roadMedia">
-   <button type="button" class="roadShot" data-collection="0" data-chapter="0" aria-label="Open the wet sand comparison" aria-haspopup="dialog">
-    <picture><source media="(max-width:680px)" srcset="/early/showcase/sand.jpg"><img src="/early/showcase/shore.jpg" width="864" height="972" loading="lazy" decoding="async" alt=""></picture>
-    <span><svg aria-hidden="true"><use href="#play"/></svg>Wet sand</span>
-   </button>
-   <div class="wetTest">
-    <div class="rateLine"><b>Wetness after 1 second</b><div class="rates" role="group" aria-label="Godot test update rate">
-     <button type="button" data-wet-rate="30" aria-pressed="true">30 Hz</button><button type="button" data-wet-rate="60" aria-pressed="false">60 Hz</button><button type="button" data-wet-rate="120" aria-pressed="false">120 Hz</button>
-    </div></div>
-    <div class="wetBars" aria-live="polite" aria-atomic="true">
-     <div>Original<span><i style="width:86.9%"></i></span><output>86.9%</output></div>
-     <div>Fixed<span><i style="width:75.6%"></i></span><output>75.6%</output></div>
-    </div>
-    <p>Godot 4.8 results. Switch rates to see how much moisture each version keeps after the wave retreats.</p>
-   </div>
-  </div>
+  <dl>
+   <div><dt>Game ideas and build plans</dt><dd>Studio suggests ideas that fit your genre and project size, then lays out what to build first.</dd></div>
+   <div><dt>Prompts for your setup</dt><dd>Studio uses your engine, coding tool and saved project details to write the next prompt for you.</dd></div>
+   <div><dt>Playtest history</dt><dd>Record what failed, get a focused follow-up and keep the result alongside the original prompt.</dd></div>
+  </dl>
  </div>
- <div id="roadUnity" role="tabpanel" aria-labelledby="phaseUnity" class="roadStory" hidden>
-  <div class="roadWords">
-   <h3>Run the same test in Unity.</h3>
-   <p>Studio already writes prompts for Unity. Next, we want you to open a small Unity project, reproduce a bug and inspect the fix before touching your game.</p>
-   <p>We’ll start with the four Godot cases. You’ll be able to compare wetness over time, splash direction, jump timing and camera clearance.</p>
-   <div class="roadNote"><b>What counts as ready</b><p>Each check must catch the original bug and pass after the fix. We’ll include the Unity version, physics settings and steps to repeat it.</p></div>
+ <div id="roadAccess" role="tabpanel" aria-labelledby="phaseAccess" class="release" tabindex="0" hidden>
+  <div class="releaseIntro">
+   <h3>More invites for people on the waitlist.</h3>
+   <p>We plan to expand the beta in small groups. Feedback from each group will shape what changes before the next one joins.</p>
+   <a class="join" href="#join">Join the waitlist</a>
   </div>
-  <div class="roadMedia">
-   <button type="button" class="roadShot" data-collection="0" data-chapter="1" aria-label="Open the buoy spray comparison" aria-haspopup="dialog">
-    <img src="/early/showcase/surf.jpg" loading="lazy" decoding="async" width="864" height="972" alt="">
-    <span><svg aria-hidden="true"><use href="#play"/></svg>Buoy spray</span>
-   </button>
-   <div class="roadCaption"><b>Proposed Unity test</b><p>Drive a crest into one side of the buoy, reverse it, then stop the waves. Look for one burst on each impact and no spray in still water.</p></div>
-  </div>
+  <dl>
+   <div><dt>New invitation rounds</dt><dd>We’ll email selected developers at the address they used to sign up. Joining the list doesn’t guarantee an invite.</dd></div>
+   <div><dt>A shorter first session</dt><dd>We’re planning separate starting points for a new idea and a game already in development, so setup asks only what matters.</dd></div>
+   <div><dt>Beta release notes</dt><dd>We want to show what changed between rounds, which issues we fixed and what still needs work.</dd></div>
+  </dl>
  </div>
- <div id="roadGameplay" role="tabpanel" aria-labelledby="phaseGameplay" class="roadStory" hidden>
-  <div class="roadWords">
-   <h3>Test a whole interaction.</h3>
-   <p>We’re considering tests for moments when several systems have to agree. A crane brakes, the cable swings, and the load has to land on its supports.</p>
-   <p>Usely would split that sequence into separate checks. If the swing feels right but the slab bounces, the next prompt would focus on contact and settling.</p>
-   <div class="roadNote"><b>Other candidates</b><p>Check that a sight stays aligned as the player leans, or that a controller keeps menu focus when a settings panel closes.</p></div>
+ <div id="roadLaunch" role="tabpanel" aria-labelledby="phaseLaunch" class="release" tabindex="0" hidden>
+  <div class="releaseIntro">
+   <h3>Sign up without an invitation.</h3>
+   <p>We want anyone to be able to compare plans, create an account and start building with Usely on the same day.</p>
+   <a class="join" href="/contact">Ask about launch</a>
   </div>
-  <div class="roadMedia">
-   <button type="button" class="roadShot" data-collection="1" data-chapter="0" aria-label="Open the crane load comparison" aria-haspopup="dialog">
-    <img src="/early/showcase/rig.jpg" loading="lazy" decoding="async" width="864" height="972" alt="">
-    <span><svg aria-hidden="true"><use href="#play"/></svg>Load swing</span>
-   </button>
-   <div class="roadCaption"><b>Proposed simulator test</b><p>Brake at the same point with two cable lengths. The longer cable should take more time to complete a swing. Both loads should settle without sliding.</p></div>
-  </div>
+  <dl>
+   <div><dt>Open registration</dt><dd>New developers would sign up directly on usely.dev instead of waiting for an invitation.</dd></div>
+   <div><dt>Published plans and limits</dt><dd>We plan to show pricing, included features and usage limits before anyone chooses a plan. Prices are still undecided.</dd></div>
+   <div><dt>Keeping your beta projects</dt><dd>We want existing members to keep their projects, saved prompts and playtest history when the beta ends.</dd></div>
+  </dl>
  </div>
- <div id="roadVersions" role="tabpanel" aria-labelledby="phaseVersions" class="roadStory" hidden>
-  <div class="roadWords">
-   <h3>See what an upgrade broke.</h3>
-   <p>Today, Usely keeps your test history separate by engine version. We’re exploring a way to compare two versions of the same project side by side.</p>
-   <p>Replay the same inputs on both builds. See which checks still pass, which changed and which need a new measurement.</p>
-   <div class="roadNote"><b>What we’d protect</b><p>A fix that worked in an older version would stay in its original report until you retest it on the new version.</p></div>
+ <div id="roadBeyond" role="tabpanel" aria-labelledby="phaseBeyond" class="release" tabindex="0" hidden>
+  <div class="releaseIntro">
+   <h3>Where should Usely go next?</h3>
+   <p>We’re exploring ways for small teams to work together and spend less time switching tools. These ideas are open for feedback.</p>
+   <a class="join" href="/contact">Suggest a feature</a>
   </div>
-  <div class="roadMedia">
-   <button type="button" class="roadShot" data-collection="3" data-chapter="0" aria-label="Open the harbor menu comparison" aria-haspopup="dialog">
-    <img src="/early/showcase/harbor.jpg" loading="lazy" decoding="async" width="864" height="972" alt="">
-    <span><svg aria-hidden="true"><use href="#play"/></svg>Harbor menu</span>
-   </button>
-   <div class="roadCaption"><b>Example upgrade check</b><p>Open Settings, reduce motion and return to the harbor. Did the new build remember the preference and put focus back on Settings?</p></div>
-  </div>
+  <dl>
+   <div><dt>Shared workspaces</dt><dd>Invite a teammate to the same project so they can pick up a task with the decisions and playtest notes that led to it.</dd></div>
+   <div><dt>Editor integrations</dt><dd>Send the current task and relevant project details directly to your coding assistant, with a chance to review them first.</dd></div>
+   <div><dt>Team administration</dt><dd>Give small studios a shared place to manage access, reuse project settings and follow progress across games.</dd></div>
+  </dl>
  </div>
 </section>
 <section class="wrap faq" id="faq"><div><h2>FAQ</h2><a class="helpLink" href="/contact">Contact us</a></div><div><details><summary>Where does Usely fit in my workflow?</summary><p>In the private Studio, choose what you’re making and describe your project with guided choices. Usely writes instructions for the coding assistant you already use. You apply the changes in your own project and playtest them there.</p></details>

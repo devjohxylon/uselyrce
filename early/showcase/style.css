@@ -105,66 +105,42 @@ input[type=range]::-moz-range-thumb{background:white;border:none;border-radius:1
 .milestones .phase{font:400 .875rem/1.2 Mono,monospace;letter-spacing:.035em;text-transform:uppercase;margin:1.03rem 0 .39rem}
 .milestones [aria-selected=true] .phase{color:var(--accent)}
 .milestones strong{font-size:clamp(1.03rem,1.55vw,1.4rem);line-height:1.26;letter-spacing:-.04em}
-.roadStory{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:clamp(2.2rem,5.7vw,5.5rem);align-items:start;animation:roadIn .24s ease-out both}
-@keyframes roadIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
-.roadMedia{grid-area:1/1;min-width:0;background:var(--surface);border:1px solid var(--edge);border-radius:1rem;overflow:hidden}
-.roadShot{position:relative;display:block;width:100%;aspect-ratio:2.24;overflow:hidden;isolation:isolate;background:#1c2e2d;text-align:left;outline-offset:-4px}
-.roadShot img{display:block;position:absolute;inset:0;width:100%;height:auto;top:-4.7%;transition:scale .35s ease-out}
-.roadShot:hover img{scale:1.025}
-.roadShot:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 43%,#091212bd)}
-.roadShot span{position:absolute;display:flex;align-items:center;gap:.8rem;bottom:1.22rem;left:1.5rem;z-index:1;color:white;font-weight:700;font-size:1.07rem;letter-spacing:-.03em;text-shadow:0 1px 8px #1118}
-.roadShot svg{width:2.47rem;height:2.47rem;border-radius:50%;color:#132221;background:white;padding:.69rem;transition:background .2s}
-.roadShot:hover svg{background:var(--accent)}
-.roadWords{align-self:center;grid-column:2}
-.roadWords h3{font-size:clamp(1.8rem,2.67vw,2.65rem);letter-spacing:-.048em;line-height:1.11;text-wrap:balance}
-.roadWords p,.roadCaption p{line-height:1.6;font-size:clamp(1rem,1.21vw,1.18rem);margin-top:1.07rem;max-width:48ch;text-wrap:pretty}
-.roadNote{margin-top:1.6rem;padding-top:1.42rem;border-top:1px solid var(--edge)}
-.roadNote b,.roadCaption b{color:var(--accent);font-size:1.025rem;letter-spacing:-.02em}
-.roadNote p,.roadCaption p{font-size:1rem;margin-top:.35rem;max-width:60ch}
-.roadCaption,.wetTest{padding:1.1rem 1.5rem 1.32rem}
-.rateLine,.rates{display:flex;align-items:center}
-.rateLine{gap:.6rem;flex-wrap:wrap;justify-content:space-between}
-.rateLine b{font-size:1.03rem;letter-spacing:-.03em}
-.rates{background:#101a19;border:1px solid var(--edge);border-radius:.51rem;padding:3px}
-.rates button{padding:.38rem .6rem;font-size:.89rem;color:#c0cdca;line-height:1.25;border-radius:.35rem;font-variant-numeric:tabular-nums}
-.rates button:hover{color:#fff}
-.rates button[aria-pressed=true]{background:var(--accent);color:var(--bg);font-weight:700}
-.wetBars{display:grid;gap:.28rem;margin:.76rem 0 .65rem}
-.wetBars>div{display:grid;align-items:center;gap:.66rem;grid-template-columns:4.18rem 1fr 3.5rem;color:#bdc9c6;font-size:.94rem}
-.wetBars>div+div{color:var(--accent)}
-.wetBars span{height:.43rem;background:#334643;border-radius:1rem}
-.wetBars i{height:100%;display:block;background:currentColor;border-radius:1rem;transition:width .32s ease}
-.wetBars output{text-align:right;font:400 .9rem Mono,monospace}
-.wetTest p{font-size:.9rem;color:#afbfbc;line-height:1.5}
-@media(max-width:940px){
+.milestones .shortName{display:none}
+.release{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.18fr);background:var(--surface);border:1px solid var(--edge);border-radius:1rem;overflow:hidden;animation:releaseIn .22s ease both}
+@keyframes releaseIn{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.releaseIntro{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(1.5rem,3.3vw,3.2rem);padding-bottom:clamp(3.15rem,5.8vw,5.6rem);background:linear-gradient(155deg,#223532,#192724 78%);border-right:1px solid var(--rule)}
+.releaseIntro::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:clamp(4.2rem,9vw,9rem);pointer-events:none;background:repeating-radial-gradient(ellipse 65% 120% at 96% 170%,transparent 0 8px,#e9a16a66 8.4px 9.2px,transparent 9.6px 12px);mask-image:linear-gradient(to top,black,transparent 96%)}
+.release h3{font-size:clamp(1.85rem,2.8vw,2.78rem);line-height:1.09;letter-spacing:-.048em;text-wrap:balance;max-width:18ch}
+.releaseIntro p{margin-top:1rem;line-height:1.58;font-size:clamp(1rem,1.16vw,1.14rem);max-width:42ch;color:#c3d1cc;text-wrap:pretty}
+.release .join{color:var(--paper);border-color:#617674;margin-top:1.55rem;font-size:.98rem}
+.release .join:hover{border-color:var(--accent);color:var(--accent)}
+.release dl{margin:0;padding:clamp(.36rem,1.22vw,1.42rem) clamp(1.5rem,3.35vw,3.25rem);display:grid;align-content:center}
+.release dl div{padding-block:clamp(1.08rem,1.45vw,1.52rem)}
+.release dl div+div{border-top:1px solid #374945}
+.release dt{font-size:clamp(1.06rem,1.34vw,1.32rem);font-weight:700;color:var(--paper);letter-spacing:-.028em;line-height:1.3}
+.release dd{font-size:clamp(1rem,1.13vw,1.12rem);line-height:1.5;color:#b6c6c2;margin:.37rem 0 0;text-wrap:pretty}
+@media(max-width:960px){
  .roadHeading{display:block}
- .roadHeading p{margin-top:.78rem}
- .roadStory{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.65rem}
- .roadWords h3{font-size:1.65rem}
- .wetTest,.roadCaption{padding:1.04rem}
- .roadShot{aspect-ratio:1.78}
- .roadShot img{top:0}
+ .roadHeading p{margin-top:.88rem}
+ .milestones{margin-block:2.1rem 1.75rem}
 }
 @media(max-width:740px){
- .roadStory{display:flex;flex-direction:column;gap:1.35rem}
- .roadWords,.roadMedia{width:100%}
- .roadWords p,.roadCaption p{max-width:none}
- .roadWords p{margin-top:.8rem}
- .roadNote{margin-top:1.1rem;padding-top:1rem}
- .milestones{grid-template-columns:1fr 1fr 1fr 1.17fr;margin:1.9rem 0 1.65rem}
+ .milestones{grid-template-columns:repeat(4,1fr);margin:1.9rem -.55rem 1.65rem}
  .milestones button{align-items:center;padding:0}
  .milestones button:after{display:none}
  .milestones:before{content:"";position:absolute;left:12%;right:12%;top:1.32rem;height:1px;background:#455d5a}
- .milestones strong{display:none}
- .milestones .phase{font:600 clamp(.81rem,3.5vw,1rem)/1.4 Inter,sans-serif;letter-spacing:-.025em;text-transform:none;margin:.72rem 0 0}
  .stationIcon{width:2.65rem;height:2.65rem}
- .roadShot span{left:1rem;bottom:.95rem}
- .roadCaption,.wetTest{padding:1.05rem}
- .rateLine b{font-size:1rem}
- .wetBars>div{font-size:.91rem;gap:.5rem;grid-template-columns:3.65rem minmax(0,1fr) 3.4rem}
- .rates button{padding:.54rem .76rem}
+ .milestones strong{display:none}
+ .milestones .shortName{display:block;font-size:clamp(.88rem,3.65vw,1rem);font-weight:700;letter-spacing:-.025em;line-height:1.2}
+ .milestones .phase{font:400 clamp(.75rem,3.25vw,.92rem)/1.3 Inter,sans-serif;letter-spacing:-.02em;text-transform:none;margin:.7rem 0 .23rem}
+ .release{display:block}
+ .releaseIntro{border-right:0;border-bottom:1px solid var(--rule);padding:1.42rem 1.25rem 1.65rem}
+ .release h3{font-size:1.7rem;max-width:24ch}
+ .releaseIntro p{margin-top:.72rem;max-width:none}
+ .release .join{margin-top:1.18rem}
+ .release dl{padding:.22rem 1.25rem}
 }
-@media(prefers-reduced-motion:reduce){.roadStory{animation:none}.roadShot:hover img{scale:1}}
+@media(prefers-reduced-motion:reduce){.release{animation:none}}
 details{border-bottom:1px solid var(--rule)}
 summary{list-style:none;display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:1.29rem 0;font-size:clamp(1.08rem,1.38vw,1.44rem);line-height:1.45;letter-spacing:-.033em}
 summary::-webkit-details-marker{display:none}
@@ -320,15 +296,3 @@ body:has(#viewer[open]){overflow:hidden}
 }
 @media(max-width:355px){.demoTop{height:auto;flex-wrap:wrap;gap:0}#shots{width:100%;height:2.3rem;justify-content:space-between}.emailBox input{max-width:9rem}#signup{display:grid}#signup .primary{width:100%}nav{display:none}header{justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
-
-.milestones .shortName{display:none}
-@media(max-width:740px){
- .milestones .shortName{display:block;font-size:clamp(.78rem,3.62vw,1rem);font-weight:700;letter-spacing:-.033em;line-height:1.2;margin-top:.21rem}
- .milestones .phase{font-weight:400;font-size:clamp(.75rem,3.28vw,.95rem)}
- .roadWords{display:contents}
- .roadStory{gap:.92rem}
- .roadStory h3{order:-1}
- .roadWords p{margin:0}
- .roadNote{order:1;margin:0}
- .roadNote p{margin-top:.32rem}
-}

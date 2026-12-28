@@ -45,7 +45,6 @@ const groups=[
   ['harbor','Settings','Settings','Settings',3.45,'Let me adjust the harbor brightness.','Apply exposure to the harbor layer only. Preserve menu contrast while previewing brighter cabin lights and reflected highlights in the rain.','Scope the brightness change','The brightness preference changes the rendered background independently of the controls.','Move the slider between its limits and check the text contrast. Reset to return to the original view.']
  ]]
 let group=0,shot=0,before=false,running=!motion.matches&&!dataSaver,still=false,active=false,job=0,accepted=-1
-let roadReturn=null
 let selected='',timer,dragging=false,frameLock=false,frameRAF=0,returnToPlay=false
 const current=()=>groups[group][shot]
 const file=name=>new URL(name,import.meta.url).href
@@ -126,7 +125,7 @@ function changeChapter(index,updateScroll=true){
  if(view.open&&updateScroll)scrollBox.scrollTo({top:getComputedStyle(rail).position==='static'?0:shot*scrollBox.clientHeight*.75,behavior:'instant'})
  changeTake(before);details();sync();metrics()
 }
-function setGroup(g,start=0){
+function setGroup(g){
  group=g
  $('#group').selectedIndex=group
  $('#groupLabel').textContent=$('#group').selectedOptions[0].textContent
@@ -137,7 +136,7 @@ function setGroup(g,start=0){
   return b
  }))
  rail.style.setProperty('--scenes',groups[group].length)
- changeChapter(start)
+ changeChapter(0)
 }
 function inspect(){
  if(!view.open)openViewer(true)
@@ -166,21 +165,8 @@ view.addEventListener('close',()=>{
  $('#expandFilm').setAttribute('aria-label','Expand scene')
  if(frameLock)running=returnToPlay
  unlock()
- if(roadReturn){
-  const saved=roadReturn
-  roadReturn=null
-  running=false
-  active=false
-  setGroup(saved.group,saved.shot)
-  changeTake(saved.before)
-  if(saved.source&&saved.position>0)moveTime(saved.position)
-  running=saved.running
-  sync()
-  saved.link.focus({preventScroll:true})
- }else{
-  details();sync()
-  $('#expandFilm').focus({preventScroll:true})
- }
+ details();sync()
+ $('#expandFilm').focus({preventScroll:true})
 })
 scrollBox.addEventListener('scroll',()=>{
  if(!view.open||frameRAF||getComputedStyle(rail).position==='static')return
@@ -255,7 +241,7 @@ try{
 }catch{}
 pick(0);setGroup(0);adjust(false);hash()
 
-// Use the same viewer and decoder for previews opened from the roadmap.
+// Release tabs stay independent of the scene viewer.
 const milestones=all('.milestones button')
 function selectMilestone(tab,focus=false){
  for(const item of milestones){
@@ -275,23 +261,3 @@ milestones.forEach((tab,i)=>{
   selectMilestone(milestones[(index+milestones.length)%milestones.length],true)
  }
 })
-// Recorded from the isolated Godot 4.8 mask replay. These are data points,
-// independent of the background film and the visitor's actual refresh rate.
-const wetResults={30:[86.9,75.6],60:[75.6,75.6],120:[57.1,75.6]}
-const rates=all('[data-wet-rate]')
-for(const button of rates)button.onclick=()=>{
- const pair=wetResults[button.dataset.wetRate]
- rates.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
- all('.wetBars i').forEach((bar,i)=>bar.style.width=pair[i]+'%')
- all('.wetBars output').forEach((value,i)=>value.textContent=pair[i].toFixed(1)+'%')
-}
-for(const link of all('.roadShot'))link.onclick=()=>{
- if(view.open)return
- roadReturn={link,group,shot,before,running,position:v.currentTime,source:!!v.getAttribute('src')}
- running=false
- setGroup(Number(link.dataset.collection),Number(link.dataset.chapter))
- changeTake(false)
- running=!motion.matches&&!dataSaver
- if(!running)inspect()
- else openViewer()
-}
