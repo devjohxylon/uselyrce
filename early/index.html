@@ -2,10 +2,10 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Usely — Game development prompts for your AI coding tool</title>
-<meta name="description" content="Pick a game mechanic and see how Usely turns it into instructions for your AI coding tool. Compare ocean, crane, PvP and menu examples and join the private beta waitlist.">
+<meta name="description" content="Choose a game mechanic. Usely writes the technical prompt for your AI coding tool and a playtest for your engine. Compare wet sand, buoy spray and underwater effects.">
 <meta name="application-name" content="Usely">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0e1113">
+<meta name="theme-color" content="#111919">
 <link rel="canonical" href="https://www.usely.dev/">
 <link rel="icon" sizes="48x48" href="/early/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/early/apple-touch-icon.png">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://www.usely.dev/">
 <meta property="og:title" content="Usely — Game development prompts for your AI coding tool">
-<meta property="og:description" content="Pick a game mechanic and see how Usely turns it into instructions for your AI coding tool. Compare ocean, crane, PvP and menu examples and join the private beta waitlist.">
+<meta property="og:description" content="Choose a game mechanic. Usely writes the technical prompt for your AI coding tool and a playtest for your engine. Compare wet sand, buoy spray and underwater effects.">
 <meta property="og:image" content="https://www.usely.dev/early/showcase/share.png">
 <meta property="og:image:secure_url" content="https://www.usely.dev/early/showcase/share.png">
 <meta property="og:image:type" content="image/png">
@@ -24,12 +24,12 @@
 <meta property="og:image:alt" content="Usely game development prompts. A red buoy rides a swell off a rocky coast.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Usely — Game development prompts for your AI coding tool">
-<meta name="twitter:description" content="Pick a game mechanic and see how Usely turns it into instructions for your AI coding tool. Compare ocean, crane, PvP and menu examples and join the private beta waitlist.">
+<meta name="twitter:description" content="Choose a game mechanic. Usely writes the technical prompt for your AI coding tool and a playtest for your engine. Compare wet sand, buoy spray and underwater effects.">
 <meta name="twitter:image" content="https://www.usely.dev/early/showcase/share.png">
 <meta name="twitter:image:alt" content="Usely game development prompts. A red buoy rides a swell off a rocky coast.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.usely.dev/#website","url":"https://www.usely.dev/","name":"Usely","description":"Pick a game mechanic and see how Usely turns it into instructions for your AI coding tool. Compare ocean, crane, PvP and menu examples and join the private beta waitlist.","inLanguage":"en-US"},{"@type":"WebApplication","@id":"https://www.usely.dev/#usely","url":"https://www.usely.dev/","name":"Usely","description":"Pick a game mechanic and see how Usely turns it into instructions for your AI coding tool. Compare ocean, crane, PvP and menu examples and join the private beta waitlist.","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","image":"https://www.usely.dev/early/showcase/share.png","featureList":["Game ideas by genre","Engine-specific instructions","Guided playtests"],"isPartOf":{"@id":"https://www.usely.dev/#website"}}]}</script>
-<link rel="preload" href="/early/showcase/surf.jpg" media="(min-width:741px) and (min-aspect-ratio:4/5)" as="image" fetchpriority="high">
-<link rel="preload" href="/early/showcase/swell.jpg" media="(max-width:740px) and (orientation:portrait),(max-aspect-ratio:4/5)" as="image" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.usely.dev/#website","url":"https://www.usely.dev/","name":"Usely","description":"Choose a game mechanic. Usely writes the technical prompt for your AI coding tool and a playtest for your engine. Compare wet sand, buoy spray and underwater effects.","inLanguage":"en-US"},{"@type":"WebApplication","@id":"https://www.usely.dev/#usely","url":"https://www.usely.dev/","name":"Usely","description":"Choose a game mechanic. Usely writes the technical prompt for your AI coding tool and a playtest for your engine. Compare wet sand, buoy spray and underwater effects.","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","image":"https://www.usely.dev/early/showcase/share.png","featureList":["Game ideas by genre","Engine-specific instructions","Guided playtests"],"isPartOf":{"@id":"https://www.usely.dev/#website"}}]}</script>
+<link rel="preload" href="/early/showcase/sand.jpg" as="image" media="(max-width:680px)" fetchpriority="high">
+<link rel="preload" href="/early/showcase/shore.jpg" as="image" media="(min-width:681px)" fetchpriority="high">
 <link rel="preload" href="/early/showcase/heavy.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/early/showcase/style.css">
 <script type="module" src="/early/showcase/main.js"></script>
@@ -46,24 +46,28 @@
  <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 5v-.5A1.5 1.5 0 0 0 14 3H5a2 2 0 0 0-2 2v9a1.5 1.5 0 0 0 1.5 1.5H5"/></symbol>
  <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
  <symbol id="ok" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
-</defs></svg>
-<a href="#roadmap" class="trap skip">Skip animations</a>
-<main>
-<div class="journey" id="join">
- <section class="hero" aria-label="Game development examples">
-  <div id="media" aria-hidden="true">
-  </div>
-  <header class="wrap">
-   <a class="brand" href="#top" aria-label="Usely home"><img src="/early/showcase/mark.svg" alt="" width="36" height="36">Usely</a>
-   <nav aria-label="Main navigation"><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a><a href="/contact">Contact Us</a></nav>
-   <a class="join" href="#join">Join waitlist<svg aria-hidden="true"><use href="#diag"/></svg></a>
-  </header>
 
-  <div class="wrap pitch">
-   <div id="home">
-    <h1>Pick a mechanic.<br>Get the prompt<span>.</span></h1>
-    <p>Choose your game engine. Usely writes the instructions for your AI coding tool, down to which side of the buoy throws spray.</p>
-    <div class="signupArea">
+ <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+ <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zm-9 9 9 4.7 9-4.7M3 16l9 4.7 9-4.7"/></symbol>
+ <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="m6 8 4 4-4 4m7 0h4"/></symbol>
+ <symbol id="focusIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M9 3H5a2 2 0 0 0-2 2v4m0 6v4a2 2 0 0 0 2 2h4m6 0h4a2 2 0 0 0 2-2v-4m0-6V5a2 2 0 0 0-2-2h-4"/></symbol>
+ <symbol id="wait" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M2 19c0-6 14-6 14 0m-1-14a3 3 0 0 1 0 6m3 3q4 .5 4 5"/></symbol>
+ <symbol id="wave" viewBox="0 0 24 24"><path d="M2 6q2-2 5 0t5 0t5 0t5 0M2 12q2-2 5 0t5 0t5 0t5 0M2 18q2-2 5 0t5 0t5 0t5 0"/></symbol>
+</defs></svg>
+
+<a href="#how" class="trap skip">Skip demonstration</a>
+<header class="wrap">
+ <a class="brand" href="#top" aria-label="Usely home"><img src="/early/showcase/mark.svg" alt="" width="36" height="36">Usely</a>
+ <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a></nav>
+ <a class="join" href="/contact">Contact us</a>
+</header>
+<main>
+<section class="intro wrap" id="join">
+ <div id="home">
+  <div class="tally"><svg aria-hidden="true"><use href="#wait"/></svg><span id="countText" aria-live="polite">Private beta waitlist</span></div>
+  <h1>Pick a mechanic.<br><span>Get the prompt.</span></h1>
+  <p>Choose a game engine and a feature. Usely writes the prompt for your coding tool, shows you what to test, and helps you fix the parts that fail.</p>
+<div class="signupArea">
      <form id="signup" method="post" action="/join-usely">
           <label class="trap" aria-hidden="true">Company<input autocomplete="off" name="company" tabindex="-1"></label>
           <div class="emailBox">
@@ -74,20 +78,26 @@
         </form>
         <div class="success" hidden><span aria-hidden="true">✓</span><div><strong>You’re on the list.</strong><p>Watch your inbox for early access news.</p></div></div>
         <p class="note" id="response" aria-live="polite"></p>
-     <a href="https://www.usely.dev/#join" class="primary" id="external" hidden>Join the waitlist <svg aria-hidden="true"><use href="#diag"/></svg></a>
-     <div class="sub"><span id="countText" aria-live="polite">Early access</span><a href="#roadmap">Explore the roadmap</a></div>
-     <small id="joinNote">Join for early access emails. <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></small>
-    </div>
+     <a href="https://www.usely.dev/#join" class="primary" id="external" hidden>Join the waitlist</a>
+     <small id="joinNote">Early access emails only. <a href="/terms">Terms</a> and <a href="/privacy">Privacy</a></small></div>
+ </div>
+ <div id="demoPlace">
+  <section id="demo" aria-label="Compare game development prompts">
+   <div class="demoTop">
+    <label class="pick"><svg aria-hidden="true" id="groupIcon"><use href="#wave"/></svg><span id="groupLabel">Ocean</span><svg aria-hidden="true"><use href="#caret"/></svg><select aria-label="Scene collection" id="group"><option>Ocean</option><option>Crane</option><option>PvP</option><option>Menu</option></select></label>
+    <div id="shots" role="group" aria-label="Examples"></div>
    </div>
-   <div id="feature" hidden><span id="category" class="mono"></span><h2 id="title"></h2><p id="briefExample"></p><div class="actions"><a class="primary" href="#join">Join the waitlist</a></div></div>
-   <div id="port" hidden>
+   <div id="picture">
+    <div class="take"><video playsinline muted loop preload="none" disablepictureinpicture aria-hidden="true"></video></div>
+    <div id="overlay"></div>
+<div id="port" hidden>
     <section id="dock" class="dockContent">
-     <div class="station"><svg viewBox="0 0 48 28"><path d="M2 21h44M4 15l7 2 5-10h16l5 10 7-2-4 10H8ZM23 1h3v6h-3zm-4 10v3m5-3v3m5-3v3"/></svg>Maritime operations &nbsp; / &nbsp; 02</div>
+     <div class="station"><svg viewBox="0 0 48 28"><path d="M2 21h44M4 15l7 2 5-10h16l5 10 7-2-4 10H8ZM23 1h3v6h-3zm-4 10v3m5-3v3m5-3v3"/></svg>Maritime operations</div>
      <h2>Berth <i>06</i></h2>
      <p id="currentJob">Evening watch &nbsp; · &nbsp; 18:40 &nbsp; · &nbsp; Light rain</p>
      <div class="manifest">
-      <button data-go="1"><b>01</b><strong>Choose a job</strong><span>→</span></button>
-      <button data-go="2"><b>02</b><strong>Settings</strong><span>→</span></button>
+      <button data-go="1"><b>01</b><strong>Choose a job</strong><span>›</span></button>
+      <button data-go="2"><b>02</b><strong>Settings</strong><span>›</span></button>
       <button id="log"><b>03</b><strong>Vessel log</strong><span>+</span></button>
      </div>
      <p id="logNote" hidden>17:55 &nbsp; Port engine serviced. The flood tide is running west at 2 knots. Keep clear of the breakwater.</p>
@@ -96,7 +106,7 @@
      <div class="station">Berth 06 &nbsp; / &nbsp; 18:40</div><h2>Dispatch</h2>
      <div class="jobs"><button data-job="0" aria-pressed="true">Tow a barge</button><button data-job="1" aria-pressed="false">Mark a channel</button></div>
      <p id="brief"></p>
-     <div class="dockActions"><button class="dispatchBtn" id="accept">Accept job ↗</button><button data-go="0">Back</button></div>
+     <div class="dockActions"><button class="dispatchBtn" id="accept">Accept job</button><button data-go="0">Back</button></div>
     </section>
     <section id="preferences" class="dockContent" hidden>
      <div class="station">Berth 06 &nbsp; / &nbsp; Display</div><h2>Settings</h2>
@@ -104,11 +114,7 @@
      <label class="check"><input type="checkbox" id="still"> Reduce motion</label>
      <div class="dockActions"><button class="dispatchBtn" data-go="0">Return to harbor</button><button id="defaultSettings">Reset</button></div>
     </section>
-    <p id="portExample"></p>
-   </div>
-  </div>
-  <div class="compare"><div class="switch" role="group" aria-label="Compare this scene"><button aria-pressed="false" id="plain">Before Usely</button><button aria-pressed="true" id="enhanced">After Usely</button></div><p id="excerpt"></p></div>
-  <div id="chart" aria-hidden="true" hidden>
+    </div><div id="chart" aria-hidden="true" hidden>
    <svg viewBox="0 0 420 310">
     <g class="shore"><path d="M0 0H155L130 52H88V105H33V151H0ZM420 0V81H388V36H323V72H270L261 0ZM0 310V252H117V218H166V277L210 310ZM420 310H302L330 258H368V140H420Z"/></g>
     <path class="dockLines" d="M21 86h48m-48 12h48m-48 12h48M101 59v62m11-62v62m11-62v62m-65 114v-37m13 37v-37m13 37v-37M368 220h-41m41-10h-41m41-10h-41"/>
@@ -118,43 +124,150 @@
    </svg>
    <div class="report mono"><span id="arrival"></span><span>1 : 12 500</span></div>
   </div>
-  <div class="wrap bar">
-   <div class="tabs" role="group" aria-label="Choose a game scene">
-    <button data-scene="0" aria-label="Ocean" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7 Q5 4 8 7 T14 7 T22 7 M2 13 Q5 10 8 13 T14 13 T22 13 M2 19 Q5 16 8 19 T14 19 T22 19"/></svg><span>Ocean</span><em>Ocean</em></button>
-    <button data-scene="1" aria-label="Construction" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4H9V21M2 21H13 M2 9H22L8 3 2 7Z M18 9V15Q21 18 17 19Q15 19 15 17"/></svg><span>Construction</span><em>Crane</em></button>
-    <button data-scene="2" aria-label="PvP" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12 M12 2V6M12 18V22M2 12H6M18 12H22M12 12h.01"/></svg><span>PvP</span><em>PvP</em></button>
-    <button data-scene="3" aria-label="Main menu" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V19H3Z M7 9 10 12 7 15 M14 10H17M14 14H17"/></svg><span>Main menu</span><em>Menu</em></button>
+  
+    <div class="transport">
+     <button type="button" id="toggle" aria-label="Play"><svg aria-hidden="true"><use href="#play"/></svg></button>
+     <input type="range" min="0" max="10" value="0" step="0.01" id="seek" aria-label="Seek video">
+     <button type="button" id="inspect"><svg aria-hidden="true"><use href="#focusIcon"/></svg>Inspect frame</button>
+     <button type="button" id="expandFilm" aria-label="Expand scene"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+    </div>
    </div>
-   <div class="player"><div id="chapters" role="group" aria-label="Chapters"></div>
-    <button id="down"><svg aria-hidden="true"><use href="#arrow"/></svg><span>Scroll to dive</span></button>
-    <input id="seek" hidden type="range" min="0" max="10" step="0.01" value="0" aria-label="Seek animation">
-    <button id="toggle" aria-label="Pause"><svg aria-hidden="true"><use href="#pause"/></svg></button>
-    <button id="expandFilm" aria-label="Hide text and view animation"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+   <div id="prompts" role="group" aria-label="Switch between the matching takes">
+    <button id="plain" type="button" aria-pressed="false"><b>Before Usely</b><span id="oldText"></span></button>
+    <button id="enhanced" type="button" aria-pressed="true"><b>After Usely</b><span id="newText"></span></button>
+   </div>
+  </section>
+ </div>
+</section>
+<dialog id="viewer" aria-label="Scene details">
+ <div id="toolbar"><strong id="detailName"></strong><button type="button" id="closeView" aria-label="Close expanded scene"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
+ <div id="sceneScroll"><div id="rail"><div id="pin">
+  <div id="mount"></div>
+  <aside id="proof">
+   <div class="tag" id="sample"></div><h2 id="case"></h2>
+   <div id="claim"></div>
+   <div id="watch"></div>
+   <p class="scope">Paired reference renders. Actual results depend on your project and coding tool.</p>
+   <div class="step"><span>Scroll for the next scene</span><button type="button" id="next">Next scene</button></div>
+  </aside>
+ </div></div></div>
+</dialog>
+<section class="wrap guide" id="how">
+ <h2>How it works</h2>
+ <ol>
+  <li><svg aria-hidden="true"><use href="#layers"/></svg><h3>Choose a feature</h3><p>Pick your engine and a goal, like leaving a wet edge behind each wave. No prompt writing required.</p></li>
+  <li><svg aria-hidden="true"><use href="#terminal"/></svg><h3>Take it into your editor</h3><p>Paste the prompt into Cursor, Claude Code or Codex. It spells out what to change and which parts of your game to preserve.</p></li>
+  <li><svg aria-hidden="true"><use href="#focusIcon"/></svg><h3>Playtest the change</h3><p>Run the check in your game. Tell Usely what went wrong to get a follow-up for that specific problem.</p></li>
+ </ol>
+</section>
+<section class="wrap roadmap" id="roadmap" aria-labelledby="roadTitle">
+ <div class="roadHeading">
+  <h2 id="roadTitle">Roadmap</h2>
+  <p>Select a stage to explore the features and try a scene.</p>
+ </div>
+ <div class="milestones" role="tablist" aria-label="Roadmap stages">
+  <button type="button" id="phaseBeta" role="tab" aria-controls="roadBeta" aria-selected="true">
+   <span class="stationIcon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>
+   <span class="phase">In beta</span><span class="shortName">Tests</span><strong>Mechanic tests</strong>
+  </button>
+  <button type="button" id="phaseUnity" role="tab" aria-controls="roadUnity" aria-selected="false" tabindex="-1">
+   <span class="stationIcon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg></span>
+   <span class="phase">Up next</span><span class="shortName">Unity</span><strong>Unity test projects</strong>
+  </button>
+  <button type="button" id="phaseGameplay" role="tab" aria-controls="roadGameplay" aria-selected="false" tabindex="-1">
+   <span class="stationIcon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5q-1 5-5 1l-2-2H9l-2 2q-4 4-5-1l1-5q1-6 5-6zM6 11h4M8 9v4m7-1h.1M18 10h.1"/></svg></span>
+   <span class="phase">Later</span><span class="shortName">Gameplay</span><strong>More game systems</strong>
+  </button>
+  <button type="button" id="phaseVersions" role="tab" aria-controls="roadVersions" aria-selected="false" tabindex="-1">
+   <span class="stationIcon"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 8v8m12-7c0 8-12 1-12 7"/></svg></span>
+   <span class="phase">Exploring</span><span class="shortName">Upgrades</span><strong>Engine upgrades</strong>
+  </button>
+ </div>
+ <div id="roadBeta" role="tabpanel" aria-labelledby="phaseBeta" class="roadStory">
+  <div class="roadWords">
+   <h3>Why does the sand dry faster at 120 Hz?</h3>
+   <p>At 120 updates per second, a fixed fade runs four times as often as it does at 30. Usely gives your coding tool a prompt to base drying on elapsed time instead.</p>
+   <p>Run three checks in your game. If the timing is right but the wet patch moves with the camera, your next prompt focuses on keeping it anchored to the beach.</p>
+   <div class="roadNote"><b>Available by invitation</b><p>Try wet sand, buoy spray, bubbles, fish movement, jump timing and camera collision. Four include runnable Godot 4.8 projects.</p></div>
+  </div>
+  <div class="roadMedia">
+   <button type="button" class="roadShot" data-collection="0" data-chapter="0" aria-label="Open the wet sand comparison" aria-haspopup="dialog">
+    <picture><source media="(max-width:680px)" srcset="/early/showcase/sand.jpg"><img src="/early/showcase/shore.jpg" width="864" height="972" loading="lazy" decoding="async" alt=""></picture>
+    <span><svg aria-hidden="true"><use href="#play"/></svg>Wet sand</span>
+   </button>
+   <div class="wetTest">
+    <div class="rateLine"><b>Wetness after 1 second</b><div class="rates" role="group" aria-label="Godot test update rate">
+     <button type="button" data-wet-rate="30" aria-pressed="true">30 Hz</button><button type="button" data-wet-rate="60" aria-pressed="false">60 Hz</button><button type="button" data-wet-rate="120" aria-pressed="false">120 Hz</button>
+    </div></div>
+    <div class="wetBars" aria-live="polite" aria-atomic="true">
+     <div>Original<span><i style="width:86.9%"></i></span><output>86.9%</output></div>
+     <div>Fixed<span><i style="width:75.6%"></i></span><output>75.6%</output></div>
+    </div>
+    <p>Godot 4.8 results. Switch rates to see how much moisture each version keeps after the wave retreats.</p>
    </div>
   </div>
- </section>
-</div>
-
-<section class="wrap faq roadmap" id="roadmap">
-<div><span class="mono kicker">Development</span><h2>Roadmap<span>.</span></h2><p>What’s in Studio and what we plan to test next.</p></div>
-<ol>
-<li><span class="mono">Private beta</span><h3>From idea to first playtest</h3><p>Choose a genre, save your project details and build prompts around a specific mechanic. Take the instructions into your coding tool, then test the result in your game.</p></li>
-<li><span class="mono">Up next</span><h3>Fix the part that failed</h3><p>Flag exactly what went wrong, like two bursts of spray from one wave. Get a follow-up that protects the parts that already work.</p></li>
-<li><span class="mono">Exploring</span><h3>Tests you can replay</h3><p>Compare fixes in small reference projects and show which engine versions and setups we actually tested.</p></li>
-</ol></section>
-<section class="wrap faq" id="faq"><div><span class="mono kicker">Common questions</span><h2>FAQ<span>.</span></h2><a class="helpLink" href="/contact">Contact Us</a></div><div><details><summary>Where does Usely fit in my workflow?</summary><p>In the private Studio, choose what you’re making and describe your project with guided choices. Usely writes instructions for the coding assistant you already use. You apply the changes in your own project and playtest them there.</p></details>
-<details><summary>Are the before and after scenes live AI results?</summary><p>They’re paired, pre-rendered examples we made to illustrate the difference a specific request can make. Try pausing a wave and switching views. The short lines are excerpts. Actual results depend on your project, tools and implementation.</p></details>
+ </div>
+ <div id="roadUnity" role="tabpanel" aria-labelledby="phaseUnity" class="roadStory" hidden>
+  <div class="roadWords">
+   <h3>Run the same test in Unity.</h3>
+   <p>Studio already writes prompts for Unity. Next, we want you to open a small Unity project, reproduce a bug and inspect the fix before touching your game.</p>
+   <p>We’ll start with the four Godot cases. You’ll be able to compare wetness over time, splash direction, jump timing and camera clearance.</p>
+   <div class="roadNote"><b>What counts as ready</b><p>Each check must catch the original bug and pass after the fix. We’ll include the Unity version, physics settings and steps to repeat it.</p></div>
+  </div>
+  <div class="roadMedia">
+   <button type="button" class="roadShot" data-collection="0" data-chapter="1" aria-label="Open the buoy spray comparison" aria-haspopup="dialog">
+    <img src="/early/showcase/surf.jpg" loading="lazy" decoding="async" width="864" height="972" alt="">
+    <span><svg aria-hidden="true"><use href="#play"/></svg>Buoy spray</span>
+   </button>
+   <div class="roadCaption"><b>Proposed Unity test</b><p>Drive a crest into one side of the buoy, reverse it, then stop the waves. Look for one burst on each impact and no spray in still water.</p></div>
+  </div>
+ </div>
+ <div id="roadGameplay" role="tabpanel" aria-labelledby="phaseGameplay" class="roadStory" hidden>
+  <div class="roadWords">
+   <h3>Test a whole interaction.</h3>
+   <p>We’re considering tests for moments when several systems have to agree. A crane brakes, the cable swings, and the load has to land on its supports.</p>
+   <p>Usely would split that sequence into separate checks. If the swing feels right but the slab bounces, the next prompt would focus on contact and settling.</p>
+   <div class="roadNote"><b>Other candidates</b><p>Check that a sight stays aligned as the player leans, or that a controller keeps menu focus when a settings panel closes.</p></div>
+  </div>
+  <div class="roadMedia">
+   <button type="button" class="roadShot" data-collection="1" data-chapter="0" aria-label="Open the crane load comparison" aria-haspopup="dialog">
+    <img src="/early/showcase/rig.jpg" loading="lazy" decoding="async" width="864" height="972" alt="">
+    <span><svg aria-hidden="true"><use href="#play"/></svg>Load swing</span>
+   </button>
+   <div class="roadCaption"><b>Proposed simulator test</b><p>Brake at the same point with two cable lengths. The longer cable should take more time to complete a swing. Both loads should settle without sliding.</p></div>
+  </div>
+ </div>
+ <div id="roadVersions" role="tabpanel" aria-labelledby="phaseVersions" class="roadStory" hidden>
+  <div class="roadWords">
+   <h3>See what an upgrade broke.</h3>
+   <p>Today, Usely keeps your test history separate by engine version. We’re exploring a way to compare two versions of the same project side by side.</p>
+   <p>Replay the same inputs on both builds. See which checks still pass, which changed and which need a new measurement.</p>
+   <div class="roadNote"><b>What we’d protect</b><p>A fix that worked in an older version would stay in its original report until you retest it on the new version.</p></div>
+  </div>
+  <div class="roadMedia">
+   <button type="button" class="roadShot" data-collection="3" data-chapter="0" aria-label="Open the harbor menu comparison" aria-haspopup="dialog">
+    <img src="/early/showcase/harbor.jpg" loading="lazy" decoding="async" width="864" height="972" alt="">
+    <span><svg aria-hidden="true"><use href="#play"/></svg>Harbor menu</span>
+   </button>
+   <div class="roadCaption"><b>Example upgrade check</b><p>Open Settings, reduce motion and return to the harbor. Did the new build remember the preference and put focus back on Settings?</p></div>
+  </div>
+ </div>
+</section>
+<section class="wrap faq" id="faq"><div><h2>FAQ</h2><a class="helpLink" href="/contact">Contact us</a></div><div><details><summary>Where does Usely fit in my workflow?</summary><p>In the private Studio, choose what you’re making and describe your project with guided choices. Usely writes instructions for the coding assistant you already use. You apply the changes in your own project and playtest them there.</p></details>
+<details><summary>Are the before and after scenes live AI results?</summary><p>They’re paired, pre-rendered examples we made to illustrate the difference a specific request can make. Choose Inspect frame to compare the two versions at the same instant. The short lines are excerpts. Actual results depend on your project, tools and implementation.</p></details>
+<details><summary>Which mechanics have you tested in a game engine?</summary><p>We ran twelve checks in four small Godot 4.8 projects. They cover sand wetness, spray triggers, jump timing and camera collision. Each check caught a bug we put there on purpose and passed with the reference fix. Studio includes those projects so you can repeat the tests. They measure the underlying behavior. The videos you see here were rendered separately.</p></details>
+<details><summary>How does Usely tell if a fix helped?</summary><p>You mark each check as passed, failed or untested. For wet sand, you can also paste measured values from your game. Usely checks whether drying changes with the update rate, whether the mask drifts when the camera moves and whether dry ground picks up moisture. Saved results stay with the project and setup you tested.</p></details>
 <details><summary>Does Usely write to my project files?</summary><p>The waitlist page never opens your game. Studio uses the context you give it. The coding tool you choose needs its own permissions to inspect or change files. Review its changes and keep a working copy.</p></details>
 <details><summary>Can I use my existing engine and scripts?</summary><p>Tell Studio which engine you use and which systems you already have. A useful instruction for a Unity project might preserve the existing buoyancy component. In Godot it might identify the scene and node responsible for the same job. Check the suggested APIs against your engine version.</p></details>
-<details><summary>What’s different about the underwater shot?</summary><p>The buoy, waves and chain share a coordinate system. The enhanced version adds bubbles and light below the surface. Scroll farther and the chain leads into the kelp bed.</p></details>
-<details><summary>What would I actually test after applying a change?</summary><p>For spray, count the bursts from a single crest, reverse the wave direction, then run in calm water. Check that the effect follows the impact and that the buoy still moves as it did before. You run those checks in your game.</p></details>
+<details><summary>What’s different about the underwater shot?</summary><p>The buoy, waves and chain share a coordinate system. The enhanced version adds bubbles and light below the surface. Choose Kelp to follow the chain to the seabed.</p></details>
+<details><summary>What would I actually test after applying a change?</summary><p>For spray, check the impact side on a single crest, reverse the wave direction, then try calm water. Check that the effect follows the impact and that the buoy still moves as it did before. You run those checks in your game.</p></details>
 <details><summary>Who pays for the AI model?</summary><p>Joining the list costs nothing. Using an external coding assistant is subject to that tool’s own plan and usage limits. Usely doesn’t include a subscription to another provider.</p></details>
 <details><summary>Why is the animation paused on my device?</summary><p>Clips start muted. Motion preferences, browser autoplay rules or power-saving settings can pause playback. Use Play to start it yourself. In the harbor, check Settings for Reduce motion.</p></details>
 <details><summary>When can I get into Studio?</summary><p>Access is by invitation. Joining the list lets us contact you about the beta. There’s no guaranteed invitation, date or place in line.</p></details>
 <details><summary>How do I leave the list or request my data?</summary><p>Use the unsubscribe link in your invitation and confirm your choice. You can also <a href="/contact">contact us</a> about email preferences, access or deletion. Unsubscribing leaves your beta workspace alone.</p></details></div></section>
-<section class="wrap wave" id="unlocks" hidden><h2>Join the waitlist<span>.</span></h2><div><span id="tally"></span></div><a class="join" href="#join">Join waitlist</a></section>
+<section class="wrap wave" id="unlocks" hidden><h2>Ready to try Usely?</h2><div><span id="tally"></span></div><a class="join" href="#join">Join the waitlist</a></section>
 </main>
-<footer class="wrap"><a class="brand" href="#top" aria-label="Usely home"><img src="/early/showcase/mark.svg" alt="" width="32" height="32">Usely</a><div class="siteLinks"><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a><a href="/terms">Terms &amp; conditions</a><a href="/privacy">Privacy</a><button id="privacyBtn" type="button">Analytics</button><a href="/contact">Contact Us</a></div></footer>
+<footer class="wrap"><a class="brand" href="#top" aria-label="Usely home"><img src="/early/showcase/mark.svg" alt="" width="32" height="32">Usely</a><div class="siteLinks"><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a><a href="/terms">Terms &amp; conditions</a><a href="/privacy">Privacy</a><button id="privacyBtn" type="button">Analytics</button><a href="/contact">Contact us</a></div></footer>
 <dialog id="privacy" aria-labelledby="privacyTitle"><h2 id="privacyTitle">Site analytics</h2>
 <p>We count visits, scenes viewed and new signups using a random browser ID and a broad traffic source. You can skip that measurement and still join.</p>
 <p>We honor Global Privacy Control and Do Not Track. Turning analytics off here removes this browser’s visitor ID. It doesn’t erase earlier activity, stop essential request limits or unsubscribe you.</p>

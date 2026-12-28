@@ -58,12 +58,8 @@ const staticFiles = [
   "regular.woff", "bold.woff", "heavy.woff", "mono.woff",
   "inter-license.txt", "dm-sans-license.txt", "dm-mono-license.txt",
 ];
-const shots = ["surf", "swell", "below", "reef", "rig", "hook", "deck", "pvp", "optic", "third", "harbor"];
-for (const shot of shots) {
-  for (const prefix of ["", "before-"]) {
-    staticFiles.push(prefix + shot + ".mp4", prefix + shot + ".jpg");
-  }
-}
+const shots = ["shore","sand","surf","below","reef","rig","hook","deck","pvp","optic","third","harbor"];
+for (const shot of shots) staticFiles.push(shot+".mp4",shot+".jpg");
 for (const file of staticFiles) cpSync(path.join(showcase, file), path.join(dest, file));
 const publicPages = ["faq", "privacy", "terms", "contact"];
 for (const slug of [...publicPages, "unsubscribe"]) {

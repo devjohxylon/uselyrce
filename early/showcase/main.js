@@ -1,268 +1,219 @@
 import './waitlist.js'
-const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
-const hero=$('.hero'),track=$('.journey'),privacy=$('#privacy'),seek=$('#seek')
-const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const phone=matchMedia('(max-width:740px) and (orientation:portrait), (max-aspect-ratio:4/5)')
-const svg=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
-const asset=name=>new URL(name,import.meta.url).href
-const tabs=all('[data-scene]')
-const tracks=[
+// Every encoded frame contains two views, After on top. Changing take never
+// seeks, starts another decoder, or creates a competing network request.
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const D=$('#demo'),v=$('video'),view=$('#viewer'),privacy=$('#privacy'),rail=$('#rail'),scrollBox=$('#sceneScroll')
+const motion=matchMedia('(prefers-reduced-motion: reduce)'),dataSaver=navigator.connection?.saveData===true
+const seek=$('#seek'),glyph=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
+const groups=[
  [
- ['surf','Ocean','Breaking spray','Dive below','Make the buoy splash.','Throw spray from the side the wave hits. Let the foam drift away.'],
- ['below','Diving','Beneath the buoy','Follow the chain','Add some bubbles underwater.','Release bubbles from the rim as it dips. Let them rise into the light.'],
- ['reef','Kelp forest','The kelp bed','Roadmap','Add fish in the kelp.','Split the school around the chain. Let the trailing fish close the gap.']
+  ['shore','Beach','Ocean','Wet sand',4.667,
+   'Roll waves up a sandy beach and let the foam recede.',
+   'Store wetness in shore coordinates. After each wave, multiply by exp(−0.28 × Δt) with Δt in seconds. Darken wet sand and increase reflections at grazing angles.',
+   'The sand remembers where the wave was',
+   'With a drying rate of 0.28 per second, the wetness mask should retain 75.6% after one second. A separate Godot 4.8 test reproduced that value at 30, 60 and 120 updates per second.',
+   'A 32 × 32 patch of exposed sand stayed darker for 65 frames. At the marked frame, mean luma fell from 165 to 95. A dry patch farther inland changed by less than one level.'],
+  ['surf','Buoy','Ocean','Wave impact',.667,
+   'Make the buoy rise and tilt with the swell.',
+   'Preserve the buoy’s motion. Sample water depth at 156 rim points. Scale spray velocity with the local submersion rate and advect foam across the wave surface.',
+   'Spray starts on the closing side',
+   'Four height probes drive heave and tilt. The rim samples measure how quickly water rises relative to the hull. Faster entry throws up a larger sheet. The foam fades over roughly 1.8 seconds.',
+   'In this frame, 6,222 of 6,308 large brightness changes fall in the lower-right quarter around the impact. The light and camera stay in sync.'],
+  ['below','Underwater','Diving','Bubbles',4.667,
+   'Show the underside of the buoy and its mooring chain.',
+   'Emit bubbles in a ring below the waterline. Vary rise speed and lateral drift. Depth-test against the hull and fade particles at the displaced surface.',
+   'Bubbles pass behind the hull',
+   'The bubbles rise at two rates. A depth test rejects fragments behind solid surfaces. A separate lighting pass adds shafts of sunlight.',
+   'Switch views and watch the lower edge of the hull. The rim should stay solid while the surrounding water fills with bubbles. The two views share a camera and timestamp.'],
+  ['reef','Kelp','Kelp forest','Kelp bed',4.667,
+   'Follow the mooring chain down to a bed of kelp.',
+   'Place fish in four depth bands with staggered swim cycles. Reverse the far school’s heading and depth-test the fish against the chain and kelp.',
+   'The school has depth',
+   'Nearby fish cross the foreground faster than distant fish. Individual tail phases prevent the entire school from turning in sync.',
+   'Toggle the fish. The outlines of the kelp and chain should stay put. In this frame 96% of the pixels stay within eight luma levels.']
  ],[
- ['rig','Construction','Crane swing','Inspect the hook','Move the slab with the crane.','When the trolley brakes, let the slab swing past it before settling.'],
- ['hook','Rigging','Below the block','Lower the slab','Put a hook on the crane.','Let the hook turn on its swivel while the rope stays seated in the sheaves.'],
- ['deck','Placement','The final inch','Roadmap','Lower the slab into place.','Show the gap under each corner. Keep the landing shadows tight as it settles.']
+  ['rig','Swing','Construction','Load swing',3.2,'Move the slab across the site with the crane.','Model the suspended load as a damped pendulum with variable cable length. Integrate at 192 Hz so the slab overshoots when the trolley brakes.','Inertia carries the load','The reference advances eight physics steps per rendered frame.','Compare the load center with the trolley after braking. The cable should slope before the load settles.'],
+  ['hook','Hook','Rigging','Hook assembly',4.1,'Show the crane hook carrying the slings.','Seat the master link in the hook saddle. Rotate the hook on its swivel while the axle cap and all eight bolts stay fixed to the cheek plate.','Separate the rotating parts','The hook can turn independently of the pulley block. The cap and the stripes share the plate’s local frame.','Track a single bolt against the painted plate as the camera moves. It should stay in the same place.'],
+  ['deck','Placement','Placement','Landing',4,'Lower the concrete slab and lift it again.','Ease the slab onto the timber supports. Tighten contact shadows as the gap closes, hold the load briefly, then lift clear.','The shadow reveals the gap','The shadow should close against the support as the slab lands.','Check the edges of the timbers and the gap below the slab as it settles.']
  ],[
- ['pvp','PvP','Peeking from cover','Aim down sights','Make the player peek.','Ease the camera around the edge. Show the dot only when the sight lines up.'],
- ['optic','Optic','Sight recovery','Deploy smoke','Make the rifle kick.','Let the sight lift on impact and settle as the other player falls.'],
- ['third','Other','Smoke screen','Roadmap','Add a smoke grenade.','Bounce the canister, then let smoke spread across the lane with the wind.']
+  ['pvp','Peek','PvP','Corner peek',3.2,'Step out from behind the container and aim.','Ease into a lateral lean with a slight camera roll. Blend the optic into alignment on the first peek and keep it lowered on the second.','Sight alignment follows the pose','The sight housing, lens and mount share one transform. The dot is gated by eye alignment.','Pause the second peek. The lowered lens should stay clear of the reticle.'],
+  ['optic','Recovery','Optic','Sight recovery',2.55,'Hold the other player in the scope, then pull back.','Apply a recoil impulse and damp the sight’s return. On hit, transfer the opponent’s current pose to a constrained 14-point ragdoll.','One continuous pose','The hit triggers recoil and the fall on the same simulation clock.','Compare the opponent’s position before and after the shot. The uniform should stay consistent through the fall.'],
+  ['third','Smoke','Other','Smoke screen',3.4,'Have the canister bounce and release a puff of smoke.','Emit smoke along the rolling canister’s path. Advect each plume downwind and integrate opacity through depth until the lane clears.','Visibility changes over time','Pockets of smoke expand and drift from the moving source.','Look through the lane as the smoke thickens. The opponent should disappear, then come back into view.']
  ],[
- ['harbor','Main menu','Berth 06','View dispatch','Put a boat in the menu.','Reflect the cabin lights in rain-streaked glass. Break the bow wave into spray.'],
- ['harbor','Dispatch','Dispatch','Open settings','Give me a mission screen.','Keep the harbor in view as the selected job draws its route on the chart.'],
- ['harbor','Settings','Settings','Roadmap','Add a settings screen.','Preview brightness over the moving boat so I can see what I changed.']
+  ['harbor','Harbor','Main menu','Harbor menu',3.45,'Put a tugboat behind the menu at dusk.','Keep the helm visible through the glass. Raise reflectance at grazing angles, add slanted rain and spawn spray where waves meet the hull.','Match the weather to the menu','The helm sits behind the reflective windows. Rain, drifting exhaust and contact spray follow the harbor scene.','Compare the windows and the waterline. The menu labels should match the weather.'],
+  ['harbor','Dispatch','Dispatch','Dispatch',3.45,'Show a dispatch menu over a harbor at dusk.','Keep the route overlay anchored while the tug moves. Add rain and light the cabin behind reflective glass without reducing chart contrast.','Keep the chart readable','The chart uses a separate screen-space layer above the boat.','Select a second job. Check that the route endpoint and distance update together.'],
+  ['harbor','Settings','Settings','Settings',3.45,'Let me adjust the harbor brightness.','Apply exposure to the harbor layer only. Preserve menu contrast while previewing brighter cabin lights and reflected highlights in the rain.','Scope the brightness change','The brightness preference changes the rendered background independently of the controls.','Move the slider between its limits and check the text contrast. Reset to return to the original view.']
  ]]
-let group=0,chapter=0,before=false,playing=!reduced.matches,cinematic=false,visible=true,seeking=false
-let job=0,accepted=-1,menuStill=false,viewTimer,raf=0,timeFrame=0,last=0,position=0,target=0,transition=0
-const part=()=>tracks[group][chapter],clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x))
-const running=()=>playing&&visible&&!document.hidden&&!privacy.open&&!seeking&&!(group===3&&menuStill)
-const films=new Map()
-const intro=$('#home>p').textContent
-let shown=[],current=null
-const source=()=>group===0&&phone.matches?'swell':tracks[group][0][0]
-function clip(i){
- const name=i===0?source():tracks[group][i][0],key=(before?'before-':'')+name
- if(films.has(key))return films.get(key)
- const p=document.createElement('div'),v=document.createElement('video')
- p.className='plate '+name
- v.muted=v.defaultMuted=v.playsInline=v.loop=true
- v.setAttribute('playsinline','');v.setAttribute('muted','');v.setAttribute('webkit-playsinline','')
- v.poster=asset(key+'.jpg');v.preload='none';v.disablePictureInPicture=true
- p.style.backgroundImage='url("'+v.poster+'")'
- p.append(v);$('#media').append(p)
- const c={p,v,key,name,group,duration:group===0?10:8}
- films.set(key,c)
- v.onseeked=()=>{if(current===c)clock()}
- v.onerror=()=>{p.classList.add('still');v.hidden=true}
- return c
-}
-function loadClip(c,from){
- const v=c.v
- if(!v.hasAttribute('src')){
-  v.autoplay=running();v.preload='auto';v.src=asset(c.key+'.mp4')
- }
- if(from&&c!==from&&from.group===c.group&&(c.group===0||from.name===c.name)){
-  const align=()=>{
-   if(!shown.includes(c)&&current!==c)return
-   const t=from.v.currentTime%v.duration
-   if(Number.isFinite(t)&&Math.abs(v.currentTime-t)>(playing ? .10 : .001))v.currentTime=t
-  }
-  if(v.readyState)align();else v.addEventListener('loadedmetadata',align,{once:true})
- }
-}
+let group=0,shot=0,before=false,running=!motion.matches&&!dataSaver,still=false,active=false,job=0,accepted=-1
+let roadReturn=null
+let selected='',timer,dragging=false,frameLock=false,frameRAF=0,returnToPlay=false
+const current=()=>groups[group][shot]
+const file=name=>new URL(name,import.meta.url).href
+const canPlay=()=>running&&active&&!document.hidden&&!privacy.open&&!dragging&&!(group===3&&still)
 function sync(){
- const run=running()
- for(const c of films.values()){
-  const active=shown.includes(c)
-  const v=c.v
-  if(active&&run&&!v.hidden){
-   if(!v.hasAttribute('src'))loadClip(c)
-   if(v.paused)v.play().catch(err=>{
-    if(c===current&&err.name==='NotAllowedError'&&running()){
-     playing=false;sync()
-     const retry=event=>{if(event.target.closest('#toggle'))return;window.removeEventListener('pointerdown',retry);if(!playing&&!reduced.matches&&visible){playing=true;sync()}}
-     window.addEventListener('pointerdown',retry,{once:true})
-    }
-   })
-  }else{v.autoplay=false;v.pause()}
- }
- const on=playing&&!(group===3&&menuStill)
- $('#toggle').innerHTML=svg(on?'pause':'play')
+ const play=canPlay()
+ if(play){
+  if(!v.hasAttribute('src'))v.src=file(selected+'.mp4')
+  if(v.paused)v.play().catch(e=>{if(e.name==='NotAllowedError'&&canPlay()){running=false;sync()}})
+ }else v.pause()
+ const on=running&&!(group===3&&still)
+ $('#toggle').innerHTML=glyph(on?'pause':'play')
  $('#toggle').setAttribute('aria-label',on?'Pause':'Play')
- clock()
 }
-function clock(){
- cancelAnimationFrame(timeFrame)
- if(!cinematic||!current||seeking)return
- seek.max=current.v.duration||current.duration;seek.value=current.v.currentTime
- seek.style.setProperty('--pos',seek.value/seek.max*100+'%')
- if(running())timeFrame=requestAnimationFrame(clock)
+function progress(){
+ if(dragging)return
+ seek.max=v.duration||(+group?8:10)
+ seek.value=v.currentTime
+ seek.style.setProperty('--pos',v.currentTime/+seek.max*100+'%')
 }
-function use(list,focus){
- const prior=current
- if(shown.length===list.length&&list.every((c,i)=>shown[i]===c)&&focus===current)return
- for(const c of shown)if(!list.includes(c)){
-  c.p.style.opacity='0';c.p.style.transform='';c.p.style.maskImage='';c.p.style.zIndex='0'
+function metrics(){
+ clearTimeout(timer)
+ if(active&&!document.hidden)timer=setTimeout(()=>{
+  if(!document.hidden&&active&&!privacy.open)document.dispatchEvent(new CustomEvent('chapterMetric',{detail:{kind:'play',item:current()[2]}}))
+ },1100)
+}
+function moveTime(seconds){
+ if(!v.hasAttribute('src'))v.src=file(selected+'.mp4')
+ if(!v.readyState&&v.paused){v.preload='auto';v.load()}
+ const expected=selected
+ const seekTo=()=>{if(selected===expected){v.currentTime=Math.min(seconds,v.duration-.005);progress()}}
+ if(v.readyState)seekTo();else v.addEventListener('loadedmetadata',seekTo,{once:true})
+}
+function changeTake(value){
+ before=value
+ D.classList.toggle('before',value)
+ $('#plain').setAttribute('aria-pressed',String(value))
+ $('#enhanced').setAttribute('aria-pressed',String(!value))
+ if(accepted===-1)$('#currentJob').textContent='Evening watch  ·  18:40  ·  '+(before?'Overcast':'Light rain')
+}
+function details(){
+ const [id,title,kind,desc,time,old,newer,heading,model,check]=current()
+ $('#detailName').textContent=desc
+ $('#case').textContent=heading
+ $('#claim').textContent=model
+ $('#watch').textContent=check
+ $('#sample').textContent=group===0?'Reference frame  /  '+time.toFixed(2)+' s':'Playtest  /  '+desc
+ const last=shot===groups[group].length-1
+ $('.step span').textContent=last?'End of collection':'Scroll for the next scene'
+ $('#next').textContent=last?'First scene':'Next scene'
+ $('#proof').dataset.measure=String(group===0)
+ $('#inspect').innerHTML=glyph('focusIcon')+(view.open?'Key frame':'Inspect frame')
+ D.classList.toggle('measured',frameLock&&id==='shore')
+}
+function changeChapter(index,updateScroll=true){
+ shot=index
+ const [id,title,kind,desc,time,old,newer]=current()
+ const name=id==='shore'&&matchMedia('(max-width:680px)').matches?'sand':id
+ D.dataset.shot=id
+ D.setAttribute('aria-label',desc+' comparison')
+ $('#oldText').textContent=old;$('#newText').textContent=newer
+ $('#port').hidden=group!==3
+ $('#chart').hidden=group!==3||shot!==1
+ all('.dockContent').forEach((x,i)=>x.hidden=shot!==i)
+ all('#shots button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===shot)))
+ const needsSwap=selected!==name
+ if(needsSwap){
+  selected=name
+  v.pause()
+  v.removeAttribute('src');v.load()
+  v.hidden=false
+  v.poster=file(name+'.jpg')
+  $('.take').style.backgroundImage='url("'+v.poster+'")'
+  progress()
  }
- const old=shown
- shown=list;current=focus
- for(const c of shown)if(!old.includes(c)&&(playing||prior?.v.readyState))loadClip(c,prior)
- sync()
+ if(frameLock)moveTime(time)
+
+ if(view.open&&updateScroll)scrollBox.scrollTo({top:getComputedStyle(rail).position==='static'?0:shot*scrollBox.clientHeight*.75,behavior:'instant'})
+ changeTake(before);details();sync();metrics()
 }
-function layer(c,z,opacity,transform='',mask=''){
- const s=c.p.style
- s.zIndex=z;s.opacity=opacity;s.transform=transform;s.maskImage=mask
-}
-function single(c){use([c],c);layer(c,1,1)}
-// Scroll positions belong to the chosen scene. No wheel or touch events are intercepted.
-function paint(){
- if(transition)return
- if(reduced.matches||!playing||group===3||!visible){single(clip(chapter));return}
- const i=position<1?0:1, f=smooth((position-i-.025)/.95)
- if(f<.002||f>.998){single(clip(f>.998?i+1:i));return}
- const a=clip(i),b=clip(i+1)
- use([a,b],f<.5?a:b)
- if(group===0&&i===0){
-  const y=118-136*f
-  layer(a,1,1,'translate3d(0,'+(-8*f)+'%,0) scale('+(1+.19*f)+')')
-  layer(b,2,1,'scale('+(1+.06*(1-f))+')','linear-gradient(178deg, transparent '+(y-15)+'%, #000 '+(y+14)+'%)')
- }else if(group===0){
-  const t=f*1.4-.2
-  layer(a,1,1,'translate3d(0,'+(-clamp(t)*83)+'%,0)')
-  layer(b,2,1,'translate3d(0,'+Math.max(0,(1-t)*83)+'%,0)','linear-gradient(transparent 0%, #000 16%)')
-  if(t>1)layer(b,2,1,'','linear-gradient(rgba(0,0,0,'+clamp((t-1)/.1)+'),#000 16%)')
- }else{
-  layer(a,1,1,'scale('+(1+f*.047)+')')
-  layer(b,2,f,'scale('+(1+(1-f)*.064)+')')
- }
-}
-function switchFilm(){
- const old=current,c=clip(chapter)
- cancelAnimationFrame(transition);transition=0
- if(!old||old===c||reduced.matches||!visible){single(c);return}
- use([old,c],c)
- layer(old,1,1);layer(c,2,0)
- let start=0,at=performance.now()
- function blend(now){
-  if(!start&&(c.v.readyState>=2&&!c.v.seeking||now-at>600||c.v.hidden))start=now
-  const f=start?smooth((now-start)/(old.group===group?230:510)):0
-  layer(c,2,f)
-  if(f>=1){transition=0;single(c);paint();return}
-  transition=requestAnimationFrame(blend)
- }
- transition=requestAnimationFrame(blend)
-}
-function snippets(){
- $('#plain').setAttribute('aria-pressed',String(before))
- $('#enhanced').setAttribute('aria-pressed',String(!before))
- const sample=part()[before?4:5]
- $('#excerpt').textContent='“'+sample+'”'
- $('#briefExample').textContent='“'+sample+'”'
- $('#portExample').textContent='“'+sample+'”'
- $('#home>p').textContent=phone.matches&&before?'“Make the buoy splash.” A coding tool still has to guess where the spray starts and when it stops.':intro
- if(accepted<0)$('#currentJob').textContent='Evening watch  ·  18:40  ·  '+(before?'Overcast':'Light rain')
- hero.classList.toggle('isBefore',before)
-}
-function present(){
- const [file,label,title,cue]=part(),home=group===0&&chapter===0,port=group===3
- hero.dataset.stage=['ocean','rig','pvp','harbor'][group]
- hero.dataset.chapter=chapter
- hero.setAttribute('aria-label',title+' example')
- $('#home').hidden=!home;$('#feature').hidden=home||port
- $('#port').hidden=!port;$('#chart').hidden=!(port&&chapter===1)
- $('#category').textContent=['Ocean','Construction','PvP','Harbor'][group]
- $('#title').textContent=title
- if(port)all('.dockContent').forEach((x,i)=>x.hidden=i!==chapter)
- snippets()
- const box=port?all('.dockContent')[chapter]:home?$('#home'):$('#feature')
- if(!reduced.matches&&!(port&&menuStill)&&visible){
-  box.getAnimations().forEach(a=>a.cancel())
-  box.animate([{opacity:.22,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})
- }
- tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===group)))
- $('#down span').textContent=cue
- $('#chapters').replaceChildren(...tracks[group].map((info,i)=>{
+function setGroup(g,start=0){
+ group=g
+ $('#group').selectedIndex=group
+ $('#groupLabel').textContent=$('#group').selectedOptions[0].textContent
+ $('#groupIcon use').setAttribute('href',group?'#layers':'#wave')
+ $('#shots').replaceChildren(...groups[group].map((data,i)=>{
   const b=document.createElement('button')
-  b.setAttribute('aria-label','Chapter '+(i+1)+' · '+info[2])
-  b.setAttribute('aria-current',String(i===chapter));b.title=info[2]
-  b.onclick=()=>moveTo(i)
+  b.type='button';b.textContent=data[1];b.onclick=()=>changeChapter(i)
   return b
  }))
- clearTimeout(viewTimer)
- if(visible)viewTimer=setTimeout(()=>{if(visible&&!document.hidden)document.dispatchEvent(new CustomEvent('chapterMetric',{detail:{kind:'play',item:label}}))},950)
+ rail.style.setProperty('--scenes',groups[group].length)
+ changeChapter(start)
 }
-const span=()=>Math.max(1,track.offsetHeight-hero.offsetHeight)
-const progress=()=>Math.min(2,Math.max(0,-track.getBoundingClientRect().top/span()*2.35))
-// Let the page scroll natively. Keep the blend moving through a complete
-// transition, even when a wheel or touch comes to rest between shots.
-let velocity=0
-function loop(now){
- raf=0
- const dt=last?Math.min(48,now-last):16;last=now
- const raw=progress()
- if(Math.abs(raw-target)>.53)target=Math.round(raw)
- if(reduced.matches||!visible||!playing){position=target;velocity=0}
- else {
-  const k=group===0?6.7:8.3,t=dt/1000,decay=Math.exp(-k*t)
-  const dist=position-target,v=velocity+k*dist
-  position=target+(dist+t*v)*decay
-  velocity=(velocity-t*k*v)*decay
-  if(Math.abs(target-position)<.002&&Math.abs(velocity)<.03){position=target;velocity=0}
+function inspect(){
+ if(!view.open)openViewer(true)
+ frameLock=true;running=false;sync();moveTime(current()[4]);details()
+}
+function unlock(){
+ frameLock=false;D.classList.remove('measured')
+}
+function playPause(){
+ unlock()
+ if(group===3&&still){$('#still').checked=false;adjust();running=true}else running=!running
+ sync()
+}
+function openViewer(pause=false){
+ returnToPlay=running
+ if(pause){frameLock=true;running=false}
+ $('#mount').append(D);view.showModal()
+ $('#expandFilm').innerHTML=glyph('collapse')
+ $('#expandFilm').setAttribute('aria-label','Close expanded scene')
+ scrollBox.scrollTop=getComputedStyle(rail).position==='static'?0:shot*scrollBox.clientHeight*.75
+ details();active=true;sync()
+}
+view.addEventListener('close',()=>{
+ $('#demoPlace').append(D)
+ $('#expandFilm').innerHTML=glyph('expand')
+ $('#expandFilm').setAttribute('aria-label','Expand scene')
+ if(frameLock)running=returnToPlay
+ unlock()
+ if(roadReturn){
+  const saved=roadReturn
+  roadReturn=null
+  running=false
+  active=false
+  setGroup(saved.group,saved.shot)
+  changeTake(saved.before)
+  if(saved.source&&saved.position>0)moveTime(saved.position)
+  running=saved.running
+  sync()
+  saved.link.focus({preventScroll:true})
+ }else{
+  details();sync()
+  $('#expandFilm').focus({preventScroll:true})
  }
- const wanted=Math.round(position)
- if(wanted!==chapter&&Math.abs(position-chapter)>.515){
-  chapter=wanted
-  if(transition){cancelAnimationFrame(transition);transition=0}
-  present()
- }
- paint()
- if(target!==position)queue()
-}
-function queue(){if(!raf)raf=requestAnimationFrame(loop)}
-function moveTo(n,which=group,direct=false){
- const top=scrollY+track.getBoundingClientRect().top+span()*n/2.35
- if(group!==which||direct){
-  group=which;chapter=n;target=position=n;velocity=0
-  window.scrollTo({top:Math.round(top),behavior:'instant'})
-  present();switchFilm()
- }else window.scrollTo({top:Math.round(top),behavior:reduced.matches?'instant':'smooth'})
-}
-tabs.forEach((b,i)=>b.onclick=()=>moveTo(0,i))
-$('#down').onclick=()=>chapter<2?moveTo(chapter+1):$('#roadmap').scrollIntoView({behavior:reduced.matches?'instant':'smooth'})
-function compare(value){
- if(before===value)return
- before=value;snippets();switchFilm()
-}
-$('#plain').onclick=()=>compare(true)
-$('#enhanced').onclick=()=>compare(false)
-function togglePlay(){
- if(group===3&&menuStill){$('#still').checked=false;adjust();playing=true}
- else playing=!playing
- sync();queue()
-}
-$('#toggle').onclick=togglePlay
-function cinema(on){
- cinematic=on;hero.classList.toggle('cinema',on)
- $('#expandFilm').innerHTML=svg(on?'collapse':'expand')
- $('#expandFilm').setAttribute('aria-label',on?'Show text':'Hide text and view animation')
- seek.hidden=!on;$('#down').hidden=on;clock()
-}
-$('#expandFilm').onclick=()=>cinema(!cinematic)
-seek.addEventListener('pointerdown',()=>{seeking=true;sync()})
-seek.oninput=()=>{
- const v=current.v,value=Number(seek.value)
- if(!v.hasAttribute('src'))loadClip(current)
- const go=()=>{if(current.v===v&&Number.isFinite(v.duration))v.currentTime=Math.min(value,v.duration-.05)}
- if(v.readyState)go();else v.addEventListener('loadedmetadata',go,{once:true})
- seek.style.setProperty('--pos',seek.value/seek.max*100+'%')
-}
-function finish(){if(seeking){seeking=false;sync()}}
-for(const event of ['pointerup','pointercancel','blur'])window.addEventListener(event,finish)
-window.addEventListener('resize',queue)
-window.addEventListener('scroll',queue,{passive:true})
-window.addEventListener('pageshow',()=>{sync();queue()})
-document.addEventListener('visibilitychange',sync)
-privacy.addEventListener('close',()=>{sync();queue()})
-$('#privacyBtn').addEventListener('click',sync)
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync();queue()}).observe(hero)
-reduced.addEventListener('change',()=>{playing=!reduced.matches;sync();queue()})
-phone.addEventListener('change',()=>{snippets();switchFilm()})
-for(const a of all('a[href="#join"],.brand'))a.onclick=e=>{
- e.preventDefault();cinema(false);moveTo(0,0,true)
- if(a.hash==='#join'&&!$('#signup').hidden)$('#signup input[type=email]').focus({preventScroll:true})
-}
+})
+scrollBox.addEventListener('scroll',()=>{
+ if(!view.open||frameRAF||getComputedStyle(rail).position==='static')return
+ frameRAF=requestAnimationFrame(()=>{
+  frameRAF=0
+  const n=Math.min(groups[group].length-1,Math.max(0,Math.round(scrollBox.scrollTop/(scrollBox.clientHeight*.75))))
+  if(view.open&&n!==shot)changeChapter(n,false)
+ })
+},{passive:true})
+$('#next').onclick=()=>changeChapter((shot+1)%groups[group].length)
+$('#closeView').onclick=()=>view.close()
+$('#expandFilm').onclick=()=>view.open?view.close():openViewer()
+$('#inspect').onclick=inspect
+$('#toggle').onclick=playPause
+$('#plain').onclick=()=>changeTake(true)
+$('#enhanced').onclick=()=>changeTake(false)
+$('#group').onchange=e=>setGroup(e.target.selectedIndex)
+v.muted=true
+v.ontimeupdate=progress
+v.onloadedmetadata=progress
+v.onerror=()=>{if(v.getAttribute('src')&&v.error){v.hidden=true;running=false;sync()}}
+seek.oninput=()=>{unlock();moveTime(Number(seek.value));seek.style.setProperty('--pos',seek.value/seek.max*100+'%');sync()}
+seek.onpointerdown=()=>{dragging=true;sync()}
+const stopDragging=()=>{if(dragging){dragging=false;sync()}}
+for(const type of ['pointercancel','pointerup','blur'])window.addEventListener(type,stopDragging)
+motion.onchange=()=>{running=!motion.matches;sync()}
+document.addEventListener('visibilitychange',()=>{sync();metrics()})
+new IntersectionObserver(([e])=>{active=e.isIntersecting;sync();metrics()},{threshold:0}).observe($('#picture'))
+$('#privacyBtn').addEventListener('click',sync);privacy.addEventListener('close',sync)
+function hash(){if(location.hash==='#analytics'&&!privacy.open)$('#privacyBtn').click()}
+addEventListener('hashchange',hash)
+for(const a of all('a[href="#join"]'))a.addEventListener('click',()=>{if(!$('#signup').hidden)$('#signup input[type=email]').focus({preventScroll:true})})
+
 const jobs=[
  ['Tow a barge','Take the timber barge from berth 06 to the inner basin. Keep the towline clear of the fuel pier.','M95 163L175 154L239 112L338 100',338,100,'1.4 NM · 12 MIN'],
  ['Mark a channel','Replace the missing marker at the south cut before the next ferry enters the channel.','M95 163L190 168L216 228L291 240',291,240,'0.9 NM · 08 MIN']
@@ -276,7 +227,7 @@ function pick(i){
  $('#arrival').textContent=a
  all('[data-job]').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)))
 }
-for(const btn of all('[data-go]'))btn.onclick=()=>moveTo(+btn.dataset.go)
+for(const btn of all('[data-go]'))btn.onclick=()=>changeChapter(+btn.dataset.go)
 for(const btn of all('[data-job]'))btn.onclick=()=>pick(+btn.dataset.job)
 $('#log').onclick=()=>{
  $('#logNote').hidden=!$('#logNote').hidden
@@ -285,15 +236,15 @@ $('#log').onclick=()=>{
 $('#accept').onclick=()=>{
  accepted=job;$('#currentJob').textContent='Assigned   /   '+jobs[job][0]+'   ·   '+jobs[job][5]
  $('#dock .manifest strong').textContent='Change job'
- moveTo(0)
+ changeChapter(0)
 }
 function adjust(save=true){
  const value=Number($('#light').value)
- menuStill=$('#still').checked
+ still=$('#still').checked
  $('#percent').textContent=value+'%'
- hero.style.setProperty('--light',value+'%')
+ D.style.setProperty('--light',value+'%')
  $('#light').style.setProperty('--pos',((value-65)/75)*100+'%')
- if(save)try{localStorage.setItem('usely-harbor',JSON.stringify([value,menuStill]))}catch{}
+ if(save)try{localStorage.setItem('usely-harbor',JSON.stringify([value,still]))}catch{}
  sync()
 }
 $('#still').onchange=$('#light').oninput=()=>adjust()
@@ -302,23 +253,45 @@ try{
  const [level,still]=JSON.parse(localStorage.getItem('usely-harbor')||'[100,false]')
  $('#light').value=level;$('#still').checked=still===true
 }catch{}
-if(location.hash==="#analytics")$("#privacyBtn").click()
-window.addEventListener("hashchange",()=>{if(location.hash==="#analytics"&&!privacy.open)$("#privacyBtn").click()})
-document.addEventListener('keydown',e=>{
- if(privacy.open||!visible||e.altKey||e.ctrlKey||e.metaKey)return
- if(e.key==='Escape'){if(cinematic)cinema(false);else if(group===3&&chapter)moveTo(0);return}
- if(e.target.closest('#port')){
-  if(['ArrowDown','ArrowUp'].includes(e.key)&&!e.target.matches('input[type=range]')){
-   e.preventDefault()
-   const list=all('#port section:not([hidden]) :is(button,input)')
-   list[(list.indexOf(e.target)+(e.key==='ArrowDown'?1:-1)+list.length)%list.length].focus({preventScroll:true})
-  }
-  return
+pick(0);setGroup(0);adjust(false);hash()
+
+// Use the same viewer and decoder for previews opened from the roadmap.
+const milestones=all('.milestones button')
+function selectMilestone(tab,focus=false){
+ for(const item of milestones){
+  const chosen=item===tab
+  item.tabIndex=chosen?0:-1
+  item.setAttribute('aria-selected',String(chosen))
+  $('#'+item.getAttribute('aria-controls')).hidden=!chosen
  }
- if(e.target.matches('input,select,summary'))return
- if(e.target.closest('.tabs')&&['ArrowRight','ArrowLeft'].includes(e.key)){
-  e.preventDefault();const g=(group+(e.key==='ArrowLeft'?3:1))%4;moveTo(0,g);tabs[g].focus({preventScroll:true})
+ if(focus)tab.focus({preventScroll:true})
+}
+milestones.forEach((tab,i)=>{
+ tab.onclick=()=>selectMilestone(tab)
+ tab.onkeydown=e=>{
+  const index={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:milestones.length-1}[e.key]
+  if(typeof index!=='number')return
+  e.preventDefault()
+  selectMilestone(milestones[(index+milestones.length)%milestones.length],true)
  }
- if(e.key===' '&&!e.target.matches('a,button')){e.preventDefault();togglePlay()}
 })
-target=position=chapter=Math.round(progress());pick(0);adjust(false);present();paint()
+// Recorded from the isolated Godot 4.8 mask replay. These are data points,
+// independent of the background film and the visitor's actual refresh rate.
+const wetResults={30:[86.9,75.6],60:[75.6,75.6],120:[57.1,75.6]}
+const rates=all('[data-wet-rate]')
+for(const button of rates)button.onclick=()=>{
+ const pair=wetResults[button.dataset.wetRate]
+ rates.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
+ all('.wetBars i').forEach((bar,i)=>bar.style.width=pair[i]+'%')
+ all('.wetBars output').forEach((value,i)=>value.textContent=pair[i].toFixed(1)+'%')
+}
+for(const link of all('.roadShot'))link.onclick=()=>{
+ if(view.open)return
+ roadReturn={link,group,shot,before,running,position:v.currentTime,source:!!v.getAttribute('src')}
+ running=false
+ setGroup(Number(link.dataset.collection),Number(link.dataset.chapter))
+ changeTake(false)
+ running=!motion.matches&&!dataSaver
+ if(!running)inspect()
+ else openViewer()
+}

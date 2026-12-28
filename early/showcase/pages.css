@@ -1,15 +1,15 @@
-.pages{background:#0e1113;color:#f4f4ef}
+.pages{background:var(--bg);color:#f6f6f7}
 .pages main{padding-bottom:100px;min-height:75svh}
 .topper{padding-block:clamp(42px,6vw,92px);border-bottom:1px solid var(--rule);margin-bottom:56px}
-.topper .mono{color:#ff8159;letter-spacing:.06em}
+.topper .mono{color:var(--accent);letter-spacing:.06em}
 .pages .topper h1{font-size:clamp(34px,6.2vw,95px);line-height:1.08;margin:17px 0 22px;overflow-wrap:anywhere}
-.pages main p,.pages main li{font:400 clamp(16px,1.18vw,21px)/1.72 Inter,system-ui;color:#c4cdd3;max-width:66ch;letter-spacing:-.015em;overflow-wrap:anywhere}
+.pages main p,.pages main li{font:400 clamp(16px,1.18vw,21px)/1.72 Inter,system-ui;color:#c4c6cc;max-width:66ch;letter-spacing:-.015em;overflow-wrap:anywhere}
 .pages .topper p{max-width:60ch;font-size:clamp(17px,1.4vw,25px);line-height:1.52}
 .layout{display:grid;grid-template-columns:27% 1fr;gap:7%;align-items:start}
 aside{position:sticky;top:42px;display:grid;gap:4px}
 aside a{display:flex;gap:14px;padding:9px 0;color:#adb7ba;line-height:1.38;font-size:15px}
 aside span{font:13px Mono;color:#879398;padding-top:3px}
-aside a[aria-current=true] span,aside a:hover,.pages main :is(p,li) a,.jump{color:#ff8967}
+aside a[aria-current=true] span,aside a:hover,.pages main :is(p,li) a,.jump{color:var(--accent)}
 aside a[aria-current=true],strong{color:white}
 .reading section{padding-bottom:47px;border-bottom:1px solid var(--rule);margin-bottom:43px;scroll-margin-top:40px}
 .reading h2{font-size:clamp(29px,2.75vw,48px);margin-bottom:26px}
@@ -17,14 +17,14 @@ aside a[aria-current=true],strong{color:white}
 .pages code{font:400 .9em/1.7 Mono,monospace;color:#ffc6a9;word-break:break-word}
 .pages pre{padding:22px;background:#192023;border-radius:6px;white-space:pre-wrap;overflow:auto}
 .pages ul,.pages ol{padding-left:1.25em;margin-bottom:22px}
-.pages li::marker{color:#ff8057}
+.pages li::marker{color:var(--accent)}
 .pages .jump{display:inline-block;margin-top:20px}
 .pages main :is(a:hover,p a){text-decoration:underline;text-underline-offset:4px}
 .pages footer{border-top:1px solid var(--rule)}
 .answers{max-width:940px}
 #support{display:grid;gap:22px;max-width:680px}
 #support label{display:grid;gap:9px}
-#support input,#support select,#support textarea{width:100%;min-height:49px;border:1px solid #ffffff42;border-radius:6px;background:#171d20;color:white;font:16px/1.55 Inter;padding:11px 14px;cursor:text}
+#support input,#support select,#support textarea{width:100%;min-height:49px;border:1px solid #ffffff42;border-radius:6px;background:#1a1b1e;color:white;font:16px/1.55 Inter;padding:11px 14px;cursor:text}
 #support select{cursor:pointer;appearance:auto}
 #support p{font-size:14px}
 .pages main #response{color:#fff7ed;margin:21px 0}
