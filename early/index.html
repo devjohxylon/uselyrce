@@ -7,6 +7,8 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0e1113">
 <link rel="canonical" href="https://www.usely.dev/">
+<link rel="icon" sizes="48x48" href="/early/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/early/apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="/early/showcase/mark.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Usely">
@@ -26,10 +28,8 @@
 <meta name="twitter:image" content="https://www.usely.dev/early/showcase/share.png">
 <meta name="twitter:image:alt" content="Usely game development prompts. A red buoy rides the swell off a rocky coast at sunset.">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.usely.dev/#website","url":"https://www.usely.dev/","name":"Usely","description":"Explore a kelp forest, operate a crane or tune a PvP camera. Copy game development prompts for Unity, Unreal Engine, Godot or Three.js and join the Usely waitlist.","inLanguage":"en-US"},{"@type":"WebApplication","@id":"https://www.usely.dev/#usely","url":"https://www.usely.dev/","name":"Usely","description":"Explore a kelp forest, operate a crane or tune a PvP camera. Copy game development prompts for Unity, Unreal Engine, Godot or Three.js and join the Usely waitlist.","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","image":"https://www.usely.dev/early/showcase/share.png","featureList":["Game ideas by genre","Engine-specific prompts","Animated examples with playtests"],"isPartOf":{"@id":"https://www.usely.dev/#website"}}]}</script>
-<link rel="icon" sizes="48x48" href="/early/favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="/early/apple-touch-icon.png">
-<link rel="preload" href="/early/showcase/ocean.jpg" media="(min-width:741px) and (min-aspect-ratio:4/5)" as="image" fetchpriority="high">
-<link rel="preload" href="/early/showcase/portrait.jpg" media="(max-width:740px) and (orientation:portrait),(max-aspect-ratio:4/5)" as="image" fetchpriority="high">
+<link rel="preload" href="/early/showcase/surf.jpg" media="(min-width:741px) and (min-aspect-ratio:4/5)" as="image" fetchpriority="high">
+<link rel="preload" href="/early/showcase/swell.jpg" media="(max-width:740px) and (orientation:portrait),(max-aspect-ratio:4/5)" as="image" fetchpriority="high">
 <link rel="preload" href="/early/showcase/heavy.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/early/showcase/style.css">
 <script type="module" src="/early/showcase/main.js"></script>
@@ -51,19 +51,18 @@
 <main>
 <div class="journey" id="join">
  <section class="hero" aria-label="Game development examples">
-  <div id="media" aria-hidden="true"><div class="plate ocean"></div><div class="plate dive"></div><div class="plate rig"></div><div class="plate pvp"></div><div class="plate range"></div>
-   <canvas id="surface" hidden></canvas>
+  <div id="media" aria-hidden="true"><canvas id="surface" hidden></canvas>
   </div>
   <header class="wrap">
    <a class="brand" href="#top" aria-label="Usely home"><img src="/early/showcase/mark.svg" alt="" width="36" height="36">Usely</a>
-   <nav aria-label="Main navigation"><a href="#prompts">Prompt library</a><a href="#faq">FAQ</a></nav>
+   <nav aria-label="Main navigation"><a href="#prompts">Prompt library</a><a href="/docs">Docs</a><a href="#faq">FAQ</a></nav>
    <a class="join" href="#join">Join waitlist<svg aria-hidden="true"><use href="#diag"/></svg></a>
   </header>
 
   <div class="wrap pitch">
    <div id="home">
     <h1>AI prompts for<br>game developers<span>.</span></h1>
-    <p>Pick a mechanic and your game engine. Usely writes a ready-to-paste prompt with tuning values and playtests.</p>
+    <p>Pick a mechanic and your game engine. Get a ready-to-paste prompt with tuning values and playtests.</p>
     <div class="signupArea">
      <form id="signup" method="post" action="/join-usely">
           <label class="trap" aria-hidden="true">Company<input autocomplete="off" name="company" tabindex="-1"></label>
@@ -76,31 +75,57 @@
         <div class="success" hidden><span aria-hidden="true">✓</span><div><strong>You’re on the list.</strong><p>We’ll email you when early access opens.</p></div></div>
         <p class="note" id="response" aria-live="polite"></p>
      <a href="https://www.usely.dev/#join" class="primary" id="external" hidden>Join the waitlist <svg aria-hidden="true"><use href="#diag"/></svg></a>
-     <div class="sub"><span id="countText" aria-live="polite">Early access</span><button data-prompt="ocean">Get the ocean prompt <svg aria-hidden="true"><use href="#diag"/></svg></button></div>
+     <div class="sub"><span id="countText" aria-live="polite">Early access</span><button data-prompt="spray">Get the splash prompt <svg aria-hidden="true"><use href="#diag"/></svg></button></div>
+     <small id="joinNote">Join for early access emails. <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></small>
     </div>
    </div>
-   <div id="feature" hidden>
-    <span class="mono" id="category"></span><h2 id="title" aria-live="polite"></h2><p id="explain"></p>
-    <div class="actions"><button id="open" class="primary">Get this prompt <svg aria-hidden="true"><use href="#diag"/></svg></button><button id="related" class="browse"></button></div>
+   <div id="feature" hidden></div>
+   <div id="port" hidden>
+    <section id="dock" class="dockContent">
+     <div class="station"><svg viewBox="0 0 48 28"><path d="M2 21h44M4 15l7 2 5-10h16l5 10 7-2-4 10H8ZM23 1h3v6h-3zm-4 10v3m5-3v3m5-3v3"/></svg>Maritime operations &nbsp; / &nbsp; 02</div>
+     <h2>Berth <i>06</i></h2>
+     <p id="currentJob">Evening watch &nbsp; · &nbsp; 18:40 &nbsp; · &nbsp; Rain</p>
+     <div class="manifest">
+      <button data-go="1"><b>01</b><strong>Choose a job</strong><span>→</span></button>
+      <button data-go="2"><b>02</b><strong>Settings</strong><span>→</span></button>
+      <button id="log"><b>03</b><strong>Vessel log</strong><span>+</span></button>
+     </div>
+     <p id="logNote" hidden>17:55 &nbsp; Port engine serviced. The flood tide is running west at 2 knots. Keep clear of the breakwater.</p>
+    </section>
+    <section id="dispatch" class="dockContent" hidden>
+     <div class="station">Berth 06 &nbsp; / &nbsp; 18:40</div><h2>Dispatch</h2>
+     <div class="jobs"><button data-job="0" aria-pressed="true">Tow a barge</button><button data-job="1" aria-pressed="false">Mark a channel</button></div>
+     <p id="brief"></p>
+     <div class="dockActions"><button class="dispatchBtn" id="accept">Accept job ↗</button><button data-go="0">Back</button></div>
+    </section>
+    <section id="preferences" class="dockContent" hidden>
+     <div class="station">Berth 06 &nbsp; / &nbsp; Display</div><h2>Settings</h2>
+     <label class="slider">Brightness <output id="percent">100%</output><input id="light" type="range" min="65" max="140" value="100" step="5"></label>
+     <label class="check"><input type="checkbox" id="still"> Reduce motion</label>
+     <div class="dockActions"><button class="dispatchBtn" data-go="0">Return to harbor</button><button id="defaultSettings">Reset</button></div>
+    </section>
+    <button class="promptLink" id="portPrompt"></button>
    </div>
-   <div id="menu" hidden>
-    <div class="gameName"><svg viewBox="0 0 80 25" aria-hidden="true"><path d="M1 23L22 8 30 12 41 1 59 18 64 12 79 23 M15 23 36 10 31 21 41 14 49 21 45 9"/></svg>North Pass</div>
-    <div id="start"><button data-go="mission">New game</button><button data-go="options">Settings</button><button data-go="credits">Credits</button></div>
-    <div id="mission" hidden><b>Day 01 &nbsp; / &nbsp; 06:12</b><p>Climb to the lookout before the fog reaches the pass.</p><button data-go="start">Back to menu</button></div>
-    <div id="options" hidden><label>Brightness<input type="range" min="70" max="150" value="100" id="exposure"></label><button data-go="start">Back to menu</button></div>
-    <div id="credits" hidden><p>North Pass · A main menu study by Usely</p><button data-go="start">Back to menu</button></div>
-    <button data-prompt="range" class="menuLink">Get the menu prompt <svg aria-hidden="true"><use href="#diag"/></svg></button>
-   </div>
+  </div>
+  <div class="compare" role="group" aria-label="Compare splash effects"><button aria-pressed="false" id="plain">Before Usely</button><button aria-pressed="true" id="enhanced">After Usely</button></div>
+  <div id="chart" aria-hidden="true" hidden>
+   <svg viewBox="0 0 420 310">
+    <g class="shore"><path d="M0 0H155L130 52H88V105H33V151H0ZM420 0V81H388V36H323V72H270L261 0ZM0 310V252H117V218H166V277L210 310ZM420 310H302L330 258H368V140H420Z"/></g>
+    <path class="dockLines" d="M21 86h48m-48 12h48m-48 12h48M101 59v62m11-62v62m11-62v62m-65 114v-37m13 37v-37m13 37v-37M368 220h-41m41-10h-41m41-10h-41"/>
+    <path d="M95 163L175 154L239 112L338 100" id="trail" pathLength="1"/>
+    <circle cx="95" cy="163" r="5"/><circle id="destination" cx="338" cy="100" r="7"/>
+    <text x="70" y="186">06</text><text x="232" y="85">INNER BASIN</text><text x="222" y="262">SOUTH CUT</text>
+   </svg>
+   <div class="report mono"><span id="arrival"></span><span>1 : 12 500</span></div>
   </div>
   <div class="wrap bar">
    <div class="tabs" role="group" aria-label="Choose a game scene">
     <button data-scene="0" aria-label="Ocean" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7 Q5 4 8 7 T14 7 T22 7 M2 13 Q5 10 8 13 T14 13 T22 13 M2 19 Q5 16 8 19 T14 19 T22 19"/></svg><span>Ocean</span><em>Ocean</em></button>
-    <button data-scene="1" aria-label="Underwater" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 Q10 1 18 12 Q10 23 2 12 Z M18 12 22 7V17Z M7 11h.01 M12 7Q11 4 8 4"/></svg><span>Underwater</span><em>Dive</em></button>
-    <button data-scene="2" aria-label="Construction" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4H9V21M2 21H13 M2 9H22L8 3 2 7Z M18 9V15Q21 18 17 19Q15 19 15 17"/></svg><span>Construction</span><em>Crane</em></button>
-    <button data-scene="3" aria-label="PvP" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12 M12 2V6M12 18V22M2 12H6M18 12H22M12 12h.01"/></svg><span>PvP</span><em>PvP</em></button>
-    <button data-scene="4" aria-label="Main menu" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V19H3Z M7 9 10 12 7 15 M14 10H17M14 14H17"/></svg><span>Main menu</span><em>Menu</em></button>
+    <button data-scene="1" aria-label="Construction" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4H9V21M2 21H13 M2 9H22L8 3 2 7Z M18 9V15Q21 18 17 19Q15 19 15 17"/></svg><span>Construction</span><em>Crane</em></button>
+    <button data-scene="2" aria-label="PvP" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12 M12 2V6M12 18V22M2 12H6M18 12H22M12 12h.01"/></svg><span>PvP</span><em>PvP</em></button>
+    <button data-scene="3" aria-label="Main menu" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V19H3Z M7 9 10 12 7 15 M14 10H17M14 14H17"/></svg><span>Main menu</span><em>Menu</em></button>
    </div>
-   <div class="player">
+   <div class="player"><div id="chapters" role="group" aria-label="Chapters"></div>
     <button id="down"><svg aria-hidden="true"><use href="#arrow"/></svg><span>Scroll to dive</span></button>
     <input id="seek" hidden type="range" min="0" max="10" step="0.01" value="0" aria-label="Seek animation">
     <button id="toggle" aria-label="Pause"><svg aria-hidden="true"><use href="#pause"/></svg></button>
@@ -112,7 +137,7 @@
  <section class="wrap library" id="prompts">
   <div class="intro">
    <h2>Prompt library</h2>
-   <p>Choose your engine and a mechanic. Copy the prompt into Cursor, Claude Code, or Codex with your project open.</p>
+   <p>Compare a first draft with the full Usely prompt. Choose your engine. Copy the prompt into Cursor, Claude Code, or Codex with your project open.</p>
    <div class="picker"><span>Engine</span><label><select id="engine" aria-label="Game engine"></select><svg aria-hidden="true"><use href="#caret"/></svg></label></div>
   </div>
   <div class="library-list">
@@ -124,25 +149,36 @@
  </section>
  <section id="unlocks" class="wrap wave" hidden><h2>First beta wave</h2><div><span id="tally"></span><progress max="500" value="0" aria-label="Waitlist progress to first beta wave"></progress></div><a class="join" href="#join">Join waitlist ↑</a></section>
  <section class="wrap faq" id="faq">
-  <h2>FAQ</h2>
+  <div><h2>Technical FAQ</h2><a class="readDocs" href="/docs">Read the docs ↗</a></div>
   <div>
-   <details><summary>What goes into a Usely prompt?</summary><p>Each prompt describes what the player should see or feel, where the change belongs in your engine, and how to test it. Choose the task and engine here. You don’t need to write the instructions.</p></details>
-   <details><summary>Can I use these in an existing project?</summary><p>Yes. The build and fix prompts tell your coding assistant to inspect your project first. Review the proposed changes and test in a branch or backup before merging. The game ideas are designed for an empty scene.</p></details>
-   <details><summary>Will my game look exactly like the footage?</summary><p>The clips are original 3D renders. Each prompt targets one part of the shot, such as how the buoy rolls over a crest. Your models, lighting and engine settings will shape the final look.</p></details>
-   <details><summary>Do I need an account?</summary><p>You can copy all the examples here for free. <a href="#join">Join the waitlist</a> to hear when the full workspace opens.</p></details>
+   <details><summary>Can I use the prompts without a Studio invite?</summary><p>Yes. Open any public example, choose an engine and copy the prompt without signing in. The waitlist is for access to the private Studio.</p></details>
+<details><summary>What changes between Before and After?</summary><p>On the ocean, pause at a crest and switch to Before Usely. The waves move the same way, but you can see what the spray and foam add at the rim. In each prompt, Before shows the starting request. After adds implementation steps, tuning values and a playtest.</p></details>
+<details><summary>Which engines can I choose?</summary><p>The public library covers Unity, Unreal Engine, Godot 4 and Three.js. Each version points your coding agent toward the relevant update loop, coordinate conventions and engine tools.</p></details>
+<details><summary>Where do I paste the prompt?</summary><p>Open your game project in a coding tool such as Codex, Claude Code or Cursor. Paste the copied text into its chat. You decide which files that tool can access. Usely does not need a copy of your repository.</p></details>
+<details><summary>Will the prompt reproduce the animation exactly?</summary><p>The examples are offline renders made to illustrate motion, timing and lighting. The prompt describes a behavior to build in your project. Your assets, physics settings and rendering budget shape the final look.</p></details>
+<details><summary>What if my game already has a system for this?</summary><p>Name the part that works and ask the agent to preserve it. For example, keep the existing crane controller and add only the checks for a clean landing. Review the proposed files before applying the change.</p></details>
+<details><summary>What if my water exists only in a shader?</summary><p>Start with the large waves. Share their parameters and simulation time with a small CPU height sampler. Draw the sampled points over the surface and compare them with the visible crests before enabling spray.</p></details>
+<details><summary>Why does a splash fire twice at low frame rates?</summary><p>Several physics ticks can run before one frame is drawn. Give each contact a tick and probe ID, consume it once and clear the queue after emission. Log the IDs to distinguish a repeated event from two neighboring contacts.</p></details>
+<details><summary>Can I use these settings for a different scale?</summary><p>Measure your object in world units first. Place probes on its actual rim and convert all distances and speeds together. A threshold of 0.4 meters per second becomes 40 centimeters per second. Tune it against a repeatable wave.</p></details>
+<details><summary>How can I tell whether the change worked?</summary><p>Run the playtest in the prompt with the same starting conditions before and after the edit. For a camera fix, repeat the same corner approach at two frame rates. For a menu, switch from controller to touch and check where focus returns after Back.</p></details>
+<details><summary>Does Usely send my game code to a model?</summary><p>The public library assembles the prompts locally. It has no access to your project files. Your coding tool controls what leaves your machine when you paste the prompt there. Check its settings before using proprietary code.</p></details>
+<details><summary>How do I test a multiplayer camera fix?</summary><p>Run a host and a second client. Compare the camera, weapon muzzle and server hit trace from opposite sides of the same corner. Repeat with latency and record where the client prediction and server decision diverge.</p></details>
+<details><summary>What should I measure for a crane simulation?</summary><p>Record cable length, peak swing angle after braking, time between successive peaks and velocity at first contact. Keep the starting conditions fixed. A longer free cable should give a longer period for small swings.</p></details>
+<details><summary>How does copying a prompt affect my token usage?</summary><p>Opening or copying a prompt here makes no model request. The coding assistant you paste it into determines usage, including any project context, tool calls and generated code.</p></details>
   </div>
  </section>
 </main>
-<footer class="wrap"><a class="brand" href="#top" aria-label="Usely home"><img src="/early/showcase/mark.svg" alt="" width="32" height="32">Usely</a><button id="privacyBtn">Privacy</button><a class="join" href="#join">Join waitlist<svg aria-hidden="true"><use href="#diag"/></svg></a></footer>
+<footer class="wrap"><a class="brand" href="#top" aria-label="Usely home"><img src="/early/showcase/mark.svg" alt="" width="32" height="32">Usely</a><div class="siteLinks"><a href="/docs">Docs</a><a href="/terms">Terms &amp; conditions</a><a href="/privacy">Privacy</a><button id="privacyBtn" type="button">Analytics</button><a href="/contact">Contact</a></div><a class="join" href="#join">Join waitlist<svg aria-hidden="true"><use href="#diag"/></svg></a></footer>
 <dialog id="drawer" aria-labelledby="name">
  <div class="head">
   <div class="row1"><span class="mono" id="kind"></span><button class="circle" id="close" aria-label="Close prompt"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
   <h2 id="name"></h2>
   <div class="picker"><span>Engine</span><label><select id="target" aria-label="Prompt engine"></select><svg aria-hidden="true"><use href="#caret"/></svg></label></div>
  </div>
+ <div class="modes"><button id="beforeText" aria-pressed="false">Before Usely</button><button id="afterText" aria-pressed="true">After Usely</button></div>
  <div id="extra" hidden></div><article tabindex="0" aria-label="Prompt text"></article>
  <div class="foot"><span role="status" id="status"></span><button class="primary" id="take"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy prompt</span></button></div>
 </dialog>
-<dialog id="privacy"><h2>Waitlist privacy</h2><p>We store your email address and signup time so we can let you know when Usely opens. The public count includes each address once. Your email stays private.</p><p>We use short-lived request counts to limit spam. The signup form doesn’t create a game account or start a subscription.</p><p>We count visits, signups and engine choices using a random browser ID and a broad source like Reddit. These stats are separate from the waitlist. We keep up to 30 days of activity and honor Global Privacy Control and Do Not Track.</p><p><label><input type="checkbox" id="noMetrics"> Skip analytics on this browser</label></p><form method="dialog"><button class="primary joinBtn">Close</button></form></dialog>
+<dialog id="privacy"><h2>Waitlist privacy</h2><p>We store your email address and signup time so we can let you know when Usely opens. The public count includes each address once. Your email stays private.</p><p>We use short-lived request counts to limit spam. The signup form doesn’t create a game account or start a subscription.</p><p>We count visits, signups, chapter views, prompt copies and engine choices using a random browser ID and a broad source like Reddit. These stats are separate from the waitlist. We keep up to 30 days of activity and honor Global Privacy Control and Do Not Track.</p><p><label><input type="checkbox" id="noMetrics"> Skip analytics on this browser</label></p><form method="dialog"><button class="primary joinBtn">Close</button></form></dialog>
 </body>
 </html>

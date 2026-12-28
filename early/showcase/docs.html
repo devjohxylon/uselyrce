@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Documentation — Usely</title><meta name="description" content="From a visible game mechanic to a tested change in your project. Follow a wave from first contact to the last drop of spray."><link rel="canonical" href="https://www.usely.dev/docs">
+<meta name="theme-color" content="#0e1113"><meta property="og:title" content="Documentation — Usely"><meta property="og:image" content="https://www.usely.dev/early/showcase/share.png">
+
+<link rel="icon" sizes="48x48" href="/early/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/early/apple-touch-icon.png">
+<link rel="icon" href="/early/showcase/mark.svg"><link rel="stylesheet" href="/early/showcase/style.css"><link rel="stylesheet" href="/early/showcase/pages.css"><script src="/early/showcase/pages.js" type="module"></script>
+</head><body class="pages"><header class="wrap"><a class="brand" href="/" aria-label="Usely home"><img src="/early/showcase/mark.svg" alt="" width="36" height="36">Usely</a><nav aria-label="Navigation"><a href="/#prompts">Prompt library</a><a href="/docs">Docs</a><a href="/faq">FAQ</a></nav><a class="join" href="/#join">Join waitlist ↗</a></header>
+<main class="wrap"><div class="topper"><span class="mono">USELY &nbsp; / &nbsp; FIELD GUIDE</span><h1>Documentation<span>.</span></h1><p>From a visible game mechanic to a tested change in your project. Follow a wave from first contact to the last drop of spray.</p></div><div class="layout"><aside><a href="#quick-start"><span>01</span>Use your first prompt</a><a href="#scope"><span>02</span>Fit the prompt to your project</a><a href="#buoy-splash"><span>03</span>Build a splash at the waterline</a><a href="#sampling"><span>04</span>Keep waves and physics in sync</a><a href="#engines"><span>05</span>Adapt the effect to your engine</a><a href="#playtest"><span>06</span>Check the result</a><a href="#debugging"><span>07</span>Trace a bad splash</a><a href="#studio"><span>08</span>Work in the private beta</a></aside><div class="reading"><section id="quick-start"><h2>Use your first prompt</h2><p>Pick one change you want to see in your game. For example, a wave hits a buoy and a burst of spray follows the leading edge of the float.</p>
+<ol>
+<li>Choose <strong>Ocean</strong>, <strong>Construction</strong>, <strong>PvP</strong> or <strong>Main menu</strong>. Scroll through the three chapters in that scene, or go straight to the <a href="/#prompts">prompt library</a>.</li>
+<li>Open a prompt. Compare <strong>Before</strong> and <strong>After</strong> in the drawer to see which details make the behavior testable.</li>
+<li>Choose your engine, select <strong>After</strong> and copy the prompt.</li>
+<li>Open your project in a coding agent and paste the prompt there. Review the changes and run the playtest in your editor.</li>
+</ol>
+<p>You can use the public prompts without signing in or uploading your repository to Usely.</p></section><section id="scope"><h2>Fit the prompt to your project</h2><p>Start with the behavior your player should notice. The prompt supplies the implementation details and a way to check the result. Add only the facts your coding agent cannot infer from the project.</p>
+<h3>Keep the change small</h3>
+<p>If the buoy already floats correctly, tell the agent to leave buoyancy alone. A useful project note might read like this.</p>
+<p><strong>Keep the existing water material and mooring joint. Add spray only to the test buoy. Show the impact points in the editor before adding particles.</strong></p>
+<p>Ask the agent to locate the code that owns the behavior first. If it cannot find a water sampler, have it explain how it would get the surface height before it changes the scene.</p></section><section id="buoy-splash"><h2>Build a splash at the waterline</h2><p>Look for a short fan of spray where the wave catches the rim. The far side should stay quiet until water reaches it. These values are starting points for a test scene.</p>
+<ol>
+<li><strong>Mark the rim.</strong> Place 24 evenly spaced points around the float at its widest band. For the example buoy, use a radius of about 1.36 m. Keep the points attached to the hull as it tilts.</li>
+<li><strong>Find the impact.</strong> At each physics step, measure water height above each point. Trigger when a dry point goes under and the water closes on it faster than 0.4 m/s. Group neighboring hits into one burst at the strongest contact.</li>
+<li><strong>Release the spray.</strong> Start with 12 droplets moving outward at 1 m/s and upward at 2 m/s. Let gravity pull them back. Remove them when they reenter the sea.</li>
+<li><strong>Leave a trace.</strong> Put a small foam patch at the impact, carry it with local flow and halve its opacity every 0.8 seconds.</li>
+</ol><a class="jump" href="/#join">Compare both shots at the surface ↗</a></section><section id="sampling"><h2>Keep waves and physics in sync</h2><p>Use world coordinates and one simulation clock. On each fixed tick, transform every rim point with the current physics pose. Sample the waves at that location and time. Use the same wave amplitudes, directions and time origin as the water material.</p>
+<pre><code>depth = waterHeight − rimHeight
+closingSpeed = (depth − previousDepth) / stepSeconds</code></pre>
+<p>A positive depth means the point is underwater. If depth changes from −0.01 m to 0.02 m over 0.02 seconds, the closing speed is 1.5 m/s. That crossing clears the example threshold.</p>
+<p>Store one previous depth per point. Seed it with the first sample after startup, teleport or reset so the first tick cannot create a false burst. If waves move vertices sideways, solve for the surface point that lands at the requested world position.</p></section><section id="engines"><h2>Adapt the effect to your engine</h2><p>The engine selector changes the implementation instructions. The contact rule stays the same. Here is where the splash calculation can live in each project.</p>
+<ul>
+<li><strong>Unity</strong> — Sample in <code>FixedUpdate</code> from the Rigidbody pose. Emit through a Particle System in world space so droplets leave the hull.</li>
+<li><strong>Unreal Engine</strong> — Sample the body pose on the physics step. In a centimeter project, use a 136 cm radius and a 40 cm/s threshold. Pass impact positions to Niagara on the game thread.</li>
+<li><strong>Godot 4</strong> — Transform local offsets with <code>state.transform</code> in <code>_integrate_forces</code>. Queue impact positions for a world-space <code>GPUParticles3D</code> effect.</li>
+<li><strong>Three.js</strong> — Run fixed simulation steps inside the existing animation loop. Reuse a position buffer for a <code>Points</code> object and update it once per rendered frame.</li>
+</ul></section><section id="playtest"><h2>Check the result</h2><p>Record the same short sequence before and after the change. Keep the camera, wave seed and physics step fixed. These are targets to verify in your project.</p>
+<ul>
+<li><strong>Still water.</strong> Let the buoy settle for ten seconds. A point that stays submerged should produce no new bursts.</li>
+<li><strong>One crossing.</strong> Send a crest from the left. The first burst should appear on the left. Match its timestamp to the first qualifying crossing within one physics step.</li>
+<li><strong>Foam decay.</strong> Stop emission. After 1.6 seconds the original patch should have one quarter of its initial opacity.</li>
+<li><strong>Frame rate.</strong> Replay at 30, 60 and 120 render fps. Compare impact counts and timestamps. Count the contact events separately from the droplets.</li>
+</ul>
+<p>Ask the coding agent to separate tests it ran from checks that still need a person in the editor.</p></section><section id="debugging"><h2>Trace a bad splash</h2><p>Turn off particles for one pass. Draw a dot at every sample and highlight the dots that trigger. This isolates the contact calculation from the rendering.</p>
+<ul>
+<li><strong>Spray fires constantly.</strong> Check for a dry-to-wet crossing. If the point chatters near the surface, wait until it rises 2 cm clear before arming it again.</li>
+<li><strong>Spray hangs in the air.</strong> Compare the sampled height with the visible crest at the same instant. Check world scale, the up axis and whether a shader uses its own clock.</li>
+<li><strong>Droplets follow the buoy.</strong> Convert the launch point and velocity to world space once, then let the particles travel independently.</li>
+<li><strong>Frame time spikes.</strong> Cap simultaneous bursts and reuse particle buffers. Measure on your target device before increasing the sample count.</li>
+</ul></section><section id="studio"><h2>Work in the private beta</h2><p>The public library is open to everyone. The Studio is in private beta. <a href="/#join">Join the waitlist</a> to request access.</p>
+<h3>Once you have access</h3>
+<ol>
+<li>Open a project. In <strong>Prompt builder</strong>, pick a goal or describe what feels off. Select the game engine and AI tool, then add any project constraints.</li>
+<li>Choose a detail level and build the prompt. Save a version you want to keep. Copy it into your coding tool.</li>
+<li>For a change that needs several passes, use <strong>Build session</strong>. Send the Inspect, Implement and Verify prompts to the same coding conversation in order.</li>
+<li>Try the result in your game. In <strong>Prompt results</strong>, rate what happened and use the follow-up or verification prompt for the next pass.</li>
+</ol></section></div></div></main><footer class="wrap"><a class="brand" href="/" aria-label="Usely home"><img src="/early/showcase/mark.svg" alt="" width="32" height="32">Usely</a><div class="siteLinks"><a href="/docs">Docs</a><a href="/terms">Terms &amp; conditions</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a></div><a class="join" href="/#join">Join waitlist<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a></footer></body></html>

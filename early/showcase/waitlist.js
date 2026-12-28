@@ -65,7 +65,7 @@
     try {
       const res = await fetch(form.action, {
         method: 'POST', headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({...visit,email,company:form.elements.company.value}),
+        body: JSON.stringify({...visit,email,notice:'early-v2',company:form.elements.company.value}),
         signal: controller.signal, credentials:'omit', referrerPolicy:'no-referrer'
       })
       const data = await res.json()
@@ -105,5 +105,6 @@
   updateCount()
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateCount()})
   setInterval(()=>{if(!document.hidden)updateCount()},60000)
+  document.addEventListener('chapterMetric',e=>track(e.detail.kind,e.detail.item))
   document.addEventListener('enginechoice',e=>track('engine',e.detail==='Three.js'?'Web / JavaScript':e.detail))
 })()

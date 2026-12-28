@@ -52,3 +52,16 @@ cpSync(path.join(root, 'early'), path.join(out, 'early'), {
   filter: source => path.basename(source) !== 'index.html',
 });
 cpSync(path.join(root, 'early', 'index.html'), path.join(out, 'index.html'));
+
+// Publish the game-development guides, policies and contact forms at clean URLs.
+const publicPages = ["docs", "faq", "privacy", "terms", "contact"];
+for (const slug of [...publicPages, "unsubscribe"]) {
+  cpSync(path.join(root, "early", "showcase", slug + ".html"), path.join(out, slug + ".html"));
+}
+const sitemapEntries = ["", ...publicPages].map(slug =>
+  `  <url><loc>${SITE_URL}/${slug}</loc></url>`
+).join("\n");
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapEntries}
+</urlset>`);

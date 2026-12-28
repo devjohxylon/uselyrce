@@ -103,13 +103,13 @@ export const examples=[
  },
 
  {
-  id:'range',title:'North Pass menu',type:'Build',summary:'Build a main menu that remembers the last button and works by touch, keyboard or controller.',
-  alt:'A glowing fire lookout above a snowy valley, with the North Pass menu on the left.',
-  task:'Open North Pass on a mountain lookout at dusk. Keep the cabin visible on the right while the player chooses New game, Settings or Credits on the left. Let the landscape keep moving between panels.',
+  id:'harbor',title:'Harbor main menu',type:'Build',summary:'Build a working harbor dispatch menu with a persistent shift, jobs and accessible controls.',
+  alt:'An orange tug idles at dusk in a rain-soaked industrial harbor.',
+  task:'Build a title screen for Berth 06, a tug dispatch game. Keep the wheelhouse visible on the right. Reserve the left side for a compact shift board and a large painted berth number.',
   steps:[
-   ['Wire the screens','Focus New game on entry. Open a Day 01 briefing at 06:12 with the objective to reach the lookout before the fog. Settings opens a Brightness slider. Credits shows the project credits. Give each panel a visible Back button and restore focus to the button that opened it.'],
-   ['Share one focus path','Use arrow keys or the D-pad to move, Enter or the controller’s confirm button to select, and Escape or cancel to go back. Keep focus inside the active panel. Give each touch target at least 48 logical pixels. A tap should activate once. Mark focus with an underline and a change in weight.'],
-   ['Preview brightness','Use a 70% to 150% range, default 100%, in 5% steps. Let left and right adjust the focused slider. Preview the change on the landscape only. Save the value on exit and restore it before the next opening frame.']
+   ['Keep the harbor running','Load the harbor once. Show live simulation time and weather while the tug idles. Keep input locked to the visible menu so the boat never accelerates when the player navigates.'],
+   ['Wire the panels','Choose a job opens two contracts and an inset chart. Accept returns to the title with the selected job in the shift log. Settings previews brightness and reduced motion. Vessel log toggles the last watch entry. Cancel returns to the original button.'],
+   ['Handle focus','Use a single focus path for keyboard, controller and pointer. Move focus on a button edge, ignore held confirm until release, and show an explicit outline. Skip hidden buttons and reserve 44 px touch targets.']
   ],
   engine:[
    'Use one Canvas and EventSystem with explicit Selectable navigation. After enabling each panel, select its first control. Apply brightness through a background material and store the slider value in PlayerPrefs.',
@@ -117,7 +117,7 @@ export const examples=[
    'Use Control nodes with focus neighbors and call grab_focus after showing a panel. Map ui_cancel to Back. Apply brightness to the background through a shader parameter and save with ConfigFile.',
    'Overlay native HTML buttons and a labeled range input. Hide inactive panels with hidden. Use focus() on panel changes and edge-detect Gamepad API buttons. Adjust only the canvas filter and persist the setting in localStorage when available.'
   ],
-  test:'Open Settings with a controller, set brightness to 85% by touch and press Escape. Focus should return to Settings. Reopen the game, confirm 85%, then visit Credits and New game. Verify that hidden controls never receive input.'
+  test:'Open Settings with a controller, set brightness to 85% by touch and press Escape. Focus should return to Settings. Reopen the game, confirm 85%, then open the log, pick a job and confirm the correct contract appears without reloading the scene.'
  },
  {
   id:'fade',title:'Scene transitions',type:'Build',summary:'Scroll beneath the waves, then blend between live game scenes without a flash.',
